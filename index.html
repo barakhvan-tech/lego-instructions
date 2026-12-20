@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Инструкции для моделей — Новогодний выпуск 🎄</title>
+<style>
+  :root{--yellow:#FFCF00;--red:#E3000B;--blue:#0055BF;--dark:#1a1a2e;--gray:#6b7280;--green:#1a7f37}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(180deg,#eaf4ff 0%,#f4f5f7 40%,#f4f5f7 100%);color:#1f2937;line-height:1.6;overflow-x:hidden}
+  .snow{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+  .snow span{position:absolute;top:-10px;color:#fff;opacity:.85;font-size:1.2rem;animation:fall linear infinite;text-shadow:0 0 6px rgba(120,180,255,.8)}
+  @keyframes fall{0%{transform:translateY(-10vh) translateX(0) rotate(0deg)}100%{transform:translateY(110vh) translateX(40px) rotate(360deg)}}
+  .garland{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-around;z-index:60;pointer-events:none}
+  .garland i{width:14px;height:14px;border-radius:50%;margin-top:6px;animation:blink 1.4s infinite alternate}
+  .garland i:nth-child(odd){animation-delay:.3s}
+  .garland i:nth-child(3n){animation-delay:.7s}
+  @keyframes blink{0%{opacity:.25;box-shadow:0 0 2px currentColor}100%{opacity:1;box-shadow:0 0 14px currentColor,0 0 26px currentColor}}
+  header{background:linear-gradient(135deg,#0b3d2e 0%,#14532d 50%,#1a1a2e 100%);color:#fff;padding:0 0 70px;position:relative;overflow:hidden}
+  header::before{content:"";position:absolute;width:400px;height:400px;background:radial-gradient(circle,#22c55e,transparent 70%);top:-150px;right:-100px;opacity:.35;border-radius:50%}
+  .nav{max-width:1200px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.5rem}
+  .logo .brick{width:34px;height:34px;border-radius:6px;background:var(--red);position:relative;box-shadow:0 3px 0 #a80006}
+  .logo .brick::before,.logo .brick::after{content:"";position:absolute;top:-7px;width:11px;height:11px;border-radius:50%;background:var(--red);box-shadow:inset 0 -2px 0 #a80006}
+  .logo .brick::before{left:4px}
+  .logo .brick::after{right:4px}
+  .nav-links{display:flex;gap:28px;list-style:none}
+  .nav-links a{color:#d7f5e2;text-decoration:none;font-weight:600;font-size:.95rem}
+  .hero{max-width:1200px;margin:0 auto;padding:40px 24px 0;position:relative;z-index:2;text-align:center}
+  .tree{font-size:4.5rem;line-height:1;display:inline-block;animation:sway 3s ease-in-out infinite;margin-bottom:10px}
+  @keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+  .hero h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:900;line-height:1.15;margin-bottom:18px}
+  .hero h1 span{color:var(--yellow)}
+  .hero p{color:#b8d4c4;max-width:640px;margin:0 auto 32px;font-size:1.1rem}
+  .search-box{max-width:540px;margin:0 auto;display:flex;gap:10px;background:#fff;border-radius:14px;padding:8px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+  .search-box input{flex:1;border:none;outline:none;padding:12px 16px;font-size:1rem;border-radius:10px;background:#f4f5f7}
+  .search-box button{background:var(--red);color:#fff;border:none;padding:12px 26px;border-radius:10px;font-weight:700;cursor:pointer}
+  .countdown{max-width:640px;margin:32px auto 0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:18px 24px;display:flex;justify-content:center;gap:26px;flex-wrap:wrap}
+  .cd-item{text-align:center}
+  .cd-num{font-size:1.8rem;font-weight:900;color:var(--yellow);line-height:1}
+  .cd-label{font-size:.75rem;color:#a9c7b8;text-transform:uppercase;letter-spacing:1px}
+  main{max-width:1200px;margin:0 auto;padding:60px 24px}
+  .section-title{text-align:center;margin-bottom:14px;font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:900}
+  .section-sub{text-align:center;color:var(--gray);margin-bottom:40px}
+  .filters{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:44px}
+  .filter-btn{border:2px solid #e2e5ec;background:#fff;padding:9px 22px;border-radius:999px;font-weight:700;font-size:.9rem;cursor:pointer;color:#374151;transition:.2s}
+  .filter-btn:hover{border-color:var(--green);color:var(--green)}
+  .filter-btn.active{background:var(--green);border-color:var(--green);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px}
+  .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.07);transition:.3s;display:flex;flex-direction:column;position:relative}
+  .card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(0,0,0,.14)}
+  .card-img{height:170px;display:flex;align-items:center;justify-content:center;font-size:3.4rem;position:relative;cursor:pointer;background-size:cover;background-position:center}
+  .card-img .badge{position:absolute;top:12px;left:12px;background:#fff;border-radius:8px;padding:3px 10px;font-size:.75rem;font-weight:800;color:#374151}
+  .card-img .ny-flag{position:absolute;top:12px;right:12px;background:var(--red);color:#fff;border-radius:8px;padding:3px 9px;font-size:.7rem;font-weight:800}
+  .card-img .price-tag{position:absolute;bottom:12px;right:12px;background:#fff;color:#1a7f37;border-radius:8px;padding:4px 12px;font-size:.95rem;font-weight:900}
+  .card-body{padding:18px 20px 22px;flex:1;display:flex;flex-direction:column}
+  .card-body h3{font-size:1.05rem;font-weight:800;margin-bottom:6px}
+  .card-meta{color:var(--gray);font-size:.85rem;margin-bottom:14px}
+  .card-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .tag{font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;background:#e6f4ea;color:var(--green)}
+  .card-btn{margin-top:auto;background:var(--yellow);color:#1a1a2e;border:none;padding:11px;border-radius:10px;font-weight:800;cursor:pointer;font-size:.9rem}
+  .card-btn.req{background:#1a7f37;color:#fff;margin-top:6px}
+  .card-btn.view3d{background:#0055BF;color:#fff;margin-top:6px}
+  .empty{grid-column:1/-1;text-align:center;padding:60px;color:var(--gray);font-size:1.1rem}
+  .modal-overlay{position:fixed;inset:0;background:rgba(15,18,30,.75);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+  .modal-overlay.open{display:flex}
+  .modal{background:#fff;border-radius:20px;max-width:560px;width:100%;max-height:90vh;overflow-y:auto}
+  .modal-head{padding:26px 30px 18px;display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #eef0f5}
+  .modal-head h2{font-size:1.4rem;font-weight:900}
+  .modal-head p{color:var(--gray);font-size:.9rem;margin-top:4px}
+  .close-btn{background:#f4f5f7;border:none;width:38px;height:38px;border-radius:50%;font-size:1.2rem;cursor:pointer;flex-shrink:0}
+  .modal-body{padding:24px 30px 30px}
+  .modal-price{margin-top:16px;padding:14px 16px;background:#e6f4ea;border-radius:10px;font-weight:800;color:#1a7f37;font-size:1.05rem;text-align:center}
+  footer{background:#0b3d2e;color:#9ac7b0;padding:44px 24px;text-align:center;margin-top:60px}
+  footer p{font-size:.9rem}
+  #shutdown{position:fixed;inset:0;z-index:999;background:linear-gradient(135deg,#0b3d2e,#14532d 50%,#1a1a2e);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+  #shutdown .icon{font-size:5rem;margin-bottom:20px;animation:sway 3s ease-in-out infinite}
+  #shutdown h1{font-size:clamp(1.8rem,5vw,3rem);font-weight:900;margin-bottom:14px}
+  #shutdown p{color:#b8d4c4;max-width:520px;font-size:1.05rem}
+  .adm-tab{padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:700;font-size:.9rem;background:#f4f5f7;border:none;color:#1f2937}
+  @media(max-width:640px){
+    .nav-links{display:none}
+    .hero{padding-top:20px}
+    .search-box{flex-direction:column}
+    .search-box button{padding:13px}
+    .modal-head,.modal-body{padding-left:20px;padding-right:20px}
+    .countdown{gap:16px}
+  }
+</style>
+</head>
+<body>
+
+<div class="snow" id="snow"></div>
+<div class="garland" id="garland"></div>
+
+<div id="shutdown">
+  <div class="icon">🎄</div>
+  <h1>Сайт отключён</h1>
+  <p>Новогодний сезон завершён 20 января 2027 года. Спасибо, что были с нами!</p>
+</div>
+
+<header>
+  <nav class="nav">
+    <div class="logo"><div class="brick"></div><span id="siteTitle">Инструкции для моделей</span></div>
+    <ul class="nav-links">
+      <li><a href="#catalog">Каталог</a></li>
+      <li><a href="#catalog">Новинки</a></li>
+    </ul>
+  </nav>
+  <div class="hero">
+    <div class="tree">🎄</div>
+    <div style="display:inline-block;background:#E3000B;color:#fff;font-weight:800;font-size:.85rem;padding:6px 18px;border-radius:999px;margin-bottom:18px">🎅 Новогодний выпуск 2027</div>
+    <h1 id="heroTitle">Собери свою <span>модель</span></h1>
+    <p id="heroText">Пошаговые инструкции: машины, мотоциклы, велосипеды, вертолёты и механизмы. Вращай 3D-модели, заказывай файлы.</p>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Найти модель или механизм...">
+      <button onclick="applySearch()">Найти</button>
+    </div>
+    <div class="countdown">
+      <div class="cd-item"><div class="cd-num" id="cd-days">—</div><div class="cd-label">дней</div></div>
+      <div class="cd-item"><div class="cd-num" id="cd-hours">—</div><div class="cd-label">часов</div></div>
+      <div class="cd-item"><div class="cd-num" id="cd-mins">—</div><div class="cd-label">минут</div></div>
+      <div class="cd-item"><div class="cd-num" id="cd-secs">—</div><div class="cd-label">секунд</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <h2 class="section-title" id="catalog">🎁 Каталог инструкций</h2>
+  <p class="section-sub">Выбери категорию и найди нужную модель</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <div><h2 id="modalTitle"></h2><p id="modalSub"></p></div>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="padding:18px;background:#fff8d6;border-left:4px solid #FFCF00;border-radius:10px;margin-bottom:16px;">
+        <div style="font-weight:800;font-size:.95rem;margin-bottom:6px;">🔒 Инструкция платная</div>
+        <p style="font-size:.88rem;color:#5c4d00;margin:0;">Пошаговая инструкция со всеми деталями и схемами отправляется после заявки. Вы можете посмотреть 3D-модель прямо сейчас.</p>
+      </div>
+      <button id="modal3dBtn" style="width:100%;background:#0055BF;color:#fff;border:none;padding:14px;border-radius:10px;font-weight:800;cursor:pointer;font-size:1rem;">🎮 Смотреть 3D-модель</button>
+      <div class="modal-price" id="modalPrice"></div>
+      <button id="modalReqBtn" style="width:100%;margin-top:10px;background:#1a7f37;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800;cursor:pointer">📩 Купить инструкцию</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Новогодний выпуск. Учебный проект. LEGO® — товарный знак LEGO Group, сайт не аффилирован с ней.</p>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+<script>
+/* ============================================================
+   НАСТРОЙКИ — ВСТАВЬ СВОИ ЗНАЧЕНИЯ
+   ============================================================ */
+const SHUTDOWN_DATE = new Date('2027-01-20T00:00:00');
+const ADMIN_PASSWORD = "MyLeg0S998864202!?x2027v";
+
+// 👇 ВСТАВЬ СВОЙ НИК В TELEGRAM (без @)
+const OWNER_TELEGRAM = "vanikbar";
+
+// 👇 ВСТАВЬ СВОИ ДАННЫЕ ИЗ FIREBASE
+const firebaseConfig = {
+  apiKey: "AIzaSyB8J6tA64zdWeEej7O8JrvgtDCiLImdGOs",
+ authDomain: "lego-instructions-39c56.firebaseapp.com",
+ projectId: "lego-instructions-39c56",
+ storageBucket: "lego-instructions-39c56.firebasestorage.app",
+ messagingSenderId: "1007549317636",
+ appId: "1:1007549317636:web:1fff657dcb48b77f1bab51",
+ measurementId: "G-ZT4304ZGDP"
+};
+
+/* ============================================================
+   ЦЕНООБРАЗОВАНИЕ
+   ============================================================ */
+const PRICE_PER_PART = 1.5;
+let CATEGORY_MULTIPLIER = {car:1.0,moto:1.05,bike:0.9,heli:1.3,mech:1.1,other:1.0};
+let CATEGORY_NAMES = {car:"Машины",moto:"Мотоциклы",bike:"Велосипеды",heli:"Вертолёты",mech:"Механизмы",other:"Другое"};
+
+function calculatePrice(parts, category){
+  const mult = CATEGORY_MULTIPLIER[category] || 1.0;
+  return Math.round(parts * PRICE_PER_PART * mult / 10) * 10;
+}
+function formatPrice(p){ return p.toLocaleString('ru-RU') + ' ₽'; }
+
+/* ============================================================
+   FIREBASE
+   ============================================================ */
+let db = null, storage = null, firebaseReady = false;
+try {
+  if(!firebaseConfig.apiKey.startsWith("ВАШ_")){
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+    storage = firebase.storage();
+    firebaseReady = true;
+  }
+} catch(e){ console.warn('Firebase:', e); }
+
+/* ============================================================
+   ОТКЛЮЧЕНИЕ / ТАЙМЕР
+   ============================================================ */
+function checkShutdown(){
+  if(new Date() >= SHUTDOWN_DATE){
+    document.getElementById('shutdown').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    document.getElementById('snow').style.display = 'none';
+    document.getElementById('garland').style.display = 'none';
+    return true;
+  }
+  return false;
+}
+function updateCountdown(){
+  const diff = SHUTDOWN_DATE - new Date();
+  if(diff <= 0){ checkShutdown(); return; }
+  document.getElementById('cd-days').textContent  = String(Math.floor(diff/86400000)).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(Math.floor(diff/3600000)%24).padStart(2,'0');
+  document.getElementById('cd-mins').textContent  = String(Math.floor(diff/60000)%60).padStart(2,'0');
+  document.getElementById('cd-secs').textContent  = String(Math.floor(diff/1000)%60).padStart(2,'0');
+}
+
+/* ============================================================
+   СНЕГ И ГИРЛЯНДА
+   ============================================================ */
+function createSnow(){
+  const snow = document.getElementById('snow');
+  const flakes = ['❄','❅','❆','•'];
+  for(let i=0;i<40;i++){
+    const s = document.createElement('span');
+    s.textContent = flakes[Math.floor(Math.random()*flakes.length)];
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.fontSize = (0.6 + Math.random()*1.4) + 'rem';
+    s.style.animationDuration = (6 + Math.random()*10) + 's';
+    s.style.animationDelay = (-Math.random()*10) + 's';
+    s.style.opacity = 0.5 + Math.random()*0.5;
+    snow.appendChild(s);
+  }
+}
+function createGarland(){
+  const g = document.getElementById('garland');
+  const colors = ['#ff3b3b','#ffcf00','#22c55e','#3b82f6','#e3000b','#f97316'];
+  for(let i=0;i<26;i++){
+    const b = document.createElement('i');
+    b.style.color = colors[i % colors.length];
+    b.style.background = colors[i % colors.length];
+    g.appendChild(b);
+  }
+}
+
+/* ============================================================
+   БАЗОВЫЕ ДАННЫЕ
+   ============================================================ */
+const BASE_CATEGORIES = [
+  {id:'car', name:'Машины', emoji:'🚗', multiplier:1.0, order:1},
+  {id:'moto', name:'Мотоциклы', emoji:'🏍️', multiplier:1.05, order:2},
+  {id:'bike', name:'Велосипеды', emoji:'🚲', multiplier:0.9, order:3},
+  {id:'heli', name:'Вертолёты', emoji:'🚁', multiplier:1.3, order:4},
+  {id:'mech', name:'Механизмы', emoji:'⚙️', multiplier:1.1, order:5}
+];
+
+const BASE_SETS = [
+  {id:1,name:"Спортивный автомобиль",category:"car",parts:520,age:"9+",emoji:"🏎️",color:"linear-gradient(135deg,#dc2626,#f97316)",tags:["Машины","Гонки"],ny:true,steps:["Соберите шасси.","Установите колёса.","Смонтируйте спойлер.","Добавьте кабину.","Соберите моторный отсек."],note:"Для гонок используйте ровную поверхность."},
+  {id:2,name:"Спортивный мотоцикл",category:"moto",parts:380,age:"8+",emoji:"🏍️",color:"linear-gradient(135deg,#1e293b,#ef4444)",tags:["Мотоциклы"],ny:false,steps:["Соберите раму.","Установите переднее колесо.","Заднее колесо и цепь.","Смонтируйте двигатель.","Добавьте сиденье и руль."],note:"Проверьте вращение колёс."},
+  {id:3,name:"Горный велосипед",category:"bike",parts:280,age:"7+",emoji:"🚲",color:"linear-gradient(135deg,#16a34a,#84cc16)",tags:["Велосипеды"],ny:true,steps:["Соберите раму.","Установите вилку и колесо.","Заднее колесо и цепь.","Педали и седло.","Руль и тормоза."],note:"Цепь должна быть натянута."},
+  {id:4,name:"Вертолёт спасателей",category:"heli",parts:760,age:"10+",emoji:"🚁",color:"linear-gradient(135deg,#0ea5e9,#6366f1)",tags:["Вертолёты"],ny:false,steps:["Соберите корпус.","Кабина пилота.","Несущий винт.","Хвостовой винт.","Шасси."],note:"Винты можно вращать."},
+  {id:5,name:"Мотор Technic",category:"mech",parts:640,age:"12+",emoji:"⚙️",color:"linear-gradient(135deg,#64748b,#f59e0b)",tags:["Механизмы"],ny:false,steps:["Блок цилиндров.","Поршни.","Коленвал.","Шестерни.","Проверьте вращение."],note:"Шестерни без заеданий."},
+  {id:6,name:"Задний привод",category:"mech",parts:420,age:"10+",emoji:"🔧",color:"linear-gradient(135deg,#334155,#94a3b8)",tags:["Механизмы"],ny:false,steps:["Корпус редуктора.","Главная пара.","Полуоси.","Карданный вал.","Проверьте передачу."],note:"Плавность вращения."},
+  {id:7,name:"Передний привод",category:"mech",parts:460,age:"10+",emoji:"🔩",color:"linear-gradient(135deg,#475569,#0ea5e9)",tags:["Механизмы"],ny:false,steps:["Корпус редуктора.","Шестерни.","Приводные валы.","ШРУСы.","Проверьте передачу."],note:"ШРУСы свободно вращаются."},
+  {id:8,name:"Пожарная машина",category:"car",parts:680,age:"8+",emoji:"🚒",color:"linear-gradient(135deg,#ef4444,#fbbf24)",tags:["Машины"],ny:false,steps:["Шасси.","Кабина.","Лестница.","Мигалка.","Колёса."],note:"Лестница поднимается."}
+];
+
+let categories = [];
+let customSets = [];
+
+/* ============================================================
+   КАТЕГОРИИ
+   ============================================================ */
+async function loadCategories(){
+  if(firebaseReady){
+    try{
+      const snap = await db.collection('categories').orderBy('order').get();
+      categories = snap.docs.map(d => ({id:d.id, ...d.data()}));
+    }catch(e){ console.warn(e); }
+  }
+  if(categories.length === 0) categories = [...BASE_CATEGORIES];
+  categories.forEach(c => {
+    CATEGORY_NAMES[c.id] = c.name;
+    CATEGORY_MULTIPLIER[c.id] = c.multiplier || 1.0;
+  });
+  renderFilters();
+}
+
+function renderFilters(){
+  const filters = document.getElementById('filters');
+  if(!filters) return;
+  filters.innerHTML = `<button class="filter-btn active" data-filter="all">Все</button>` +
+    categories.map(c => `<button class="filter-btn" data-filter="${c.id}">${c.emoji} ${c.name}</button>`).join('');
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      renderAll();
+    });
+  });
+}
+
+/* ============================================================
+   НАСТРОЙКИ
+   ============================================================ */
+async function loadSettings(){
+  if(!firebaseReady) return;
+  try{
+    const doc = await db.collection('settings').doc('main').get();
+    if(doc.exists) applySettings(doc.data());
+  }catch(e){ console.warn(e); }
+}
+function applySettings(s){
+  if(s.siteTitle) document.getElementById('siteTitle').textContent = s.siteTitle;
+  if(s.heroTitle) document.getElementById('heroTitle').innerHTML = s.heroTitle;
+  if(s.heroText) document.getElementById('heroText').textContent = s.heroText;
+  if(s.primaryColor) document.documentElement.style.setProperty('--green', s.primaryColor);
+  if(s.accentColor) document.documentElement.style.setProperty('--yellow', s.accentColor);
+}
+
+/* ============================================================
+   ИНСТРУКЦИИ
+   ============================================================ */
+async function loadFromFirebase(){
+  if(!firebaseReady) return [];
+  try{
+    const snap = await db.collection('instructions').orderBy('createdAt','desc').get();
+    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  }catch(e){ console.warn(e); return []; }
+}
+async function addToFirebase(set){
+  if(!firebaseReady) throw new Error('Firebase не настроен');
+  await db.collection('instructions').add({...set, createdAt: firebase.firestore.FieldValue.serverTimestamp()});
+}
+async function deleteFromFirebase(id){
+  if(!firebaseReady) return;
+  await db.collection('instructions').doc(id).delete();
+}
+async function uploadModelFile(file){
+  if(!firebaseReady) throw new Error('Firebase не настроен');
+  const path = `models/${Date.now()}_${file.name}`;
+  const ref = storage.ref(path);
+  await ref.put(file);
+  return await ref.getDownloadURL();
+}
+function getAllSets(){ return [...BASE_SETS, ...customSets]; }
+function getSetById(id){ return getAllSets().find(x => String(x.id) === String(id)); }
+
+/* ============================================================
+   РЕНДЕР КАРТОЧЕК
+   ============================================================ */
+const grid = document.getElementById('grid');
+let currentFilter = 'all';
+let currentSearch = '';
+
+function renderAll(){
+  const filtered = getAllSets().filter(s => {
+    const mc = currentFilter === 'all' || s.category === currentFilter;
+    const ms = s.name.toLowerCase().includes(currentSearch.toLowerCase());
+    return mc && ms;
+  });
+  if(filtered.length === 0){
+    grid.innerHTML = '<div class="empty">😕 Ничего не найдено.</div>';
+    return;
+  }
+  grid.innerHTML = filtered.map(s => {
+    const price = s.price || calculatePrice(s.parts, s.category);
+    const imgStyle = s.image
+      ? `background-image:url('${s.image}');background-size:cover;background-position:center`
+      : `background:${s.color}`;
+    return `
+      <div class="card">
+        <div class="card-img" style="${imgStyle}" onclick="openModal('${s.id}')">
+          <span class="badge">${s.age}</span>
+          ${s.ny ? '<span class="ny-flag">🎄 Новинка</span>' : ''}
+          ${s.image ? '' : `<span>${s.emoji}</span>`}
+          <span class="price-tag">${formatPrice(price)}</span>
+        </div>
+        <div class="card-body">
+          <h3>${s.name}</h3>
+          <div class="card-meta">${s.parts} деталей · ${CATEGORY_NAMES[s.category] || s.category}</div>
+          <div class="card-tags">${(s.tags||[]).map(t => `<span class="tag">${t}</span>`).join('')}</div>
+          ${s.modelUrl ? `<button class="card-btn view3d" onclick="open3DViewer('${s.id}')">🎮 Смотреть 3D-модель</button>` : ''}
+          <button class="card-btn req" onclick="openBuyModal(getSetById('${s.id}'))">📩 Купить инструкцию</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* ============================================================
+   ПОИСК
+   ============================================================ */
+function applySearch(){
+  currentSearch = document.getElementById('searchInput').value.trim();
+  renderAll();
+}
+document.getElementById('searchInput').addEventListener('keydown', e => {
+  if(e.key === 'Enter') applySearch();
+});
+
+/* ============================================================
+   МОДАЛЬНОЕ ОКНО ИНСТРУКЦИИ
+   ============================================================ */
+function openModal(id){
+  const s = getSetById(id);
+  if(!s) return;
+  document.getElementById('modalTitle').textContent = s.name;
+  document.getElementById('modalSub').textContent = `${s.parts} деталей · Возраст ${s.age} · ${CATEGORY_NAMES[s.category] || s.category}`;
+  document.getElementById('modalPrice').textContent = '💰 Цена инструкции: ' + formatPrice(s.price || calculatePrice(s.parts, s.category));
+
+  const btn3d = document.getElementById('modal3dBtn');
+  if(s.modelUrl){
+    btn3d.style.display = 'block';
+    btn3d.onclick = () => open3DViewer(s.id);
+  } else {
+    btn3d.style.display = 'none';
+  }
+
+  document.getElementById('modalReqBtn').onclick = () => openBuyModal(s);
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('modalOverlay').addEventListener('click', e => {
+  if(e.target.id === 'modalOverlay') closeModal();
+});
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+
+/* ============================================================
+   ПОКУПКА ЧЕРЕЗ ЛИЧНЫЙ TELEGRAM (БЕЗ БОТА)
+   ============================================================ */
+function openBuyModal(set){
+  if(!set) return;
+  const old = document.getElementById('buyModal');
+  if(old) old.remove();
+
+  const price = formatPrice(set.price || calculatePrice(set.parts, set.category));
+  const text = `Здравствуйте! Хочу купить инструкцию «${set.name}» (${set.parts} деталей) за ${price}.`;
+  const tgLink = `https://t.me/${OWNER_TELEGRAM}`;
+
+  const modal = document.createElement('div');
+  modal.id = 'buyModal';
+  modal.style.cssText = `position:fixed;inset:0;z-index:400;background:rgba(15,18,30,.85);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto;`;
+  modal.innerHTML = `
+    <div style="background:#fff;border-radius:20px;max-width:480px;width:100%;padding:30px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h2 style="font-weight:900;font-size:1.2rem;">📩 Покупка инструкции</h2>
+        <button onclick="document.getElementById('buyModal').remove()" style="background:#f4f5f7;border:none;width:36px;height:36px;border-radius:50%;font-size:1.1rem;cursor:pointer;">✕</button>
+      </div>
+      <p style="color:#6b7280;font-size:.9rem;margin-bottom:16px;">
+        Набор: <b>${set.emoji} ${set.name}</b><br>
+        Цена: <b style="color:#1a7f37;">${price}</b>
+      </p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button id="copyBtn" style="background:#FFCF00;color:#1a1a2e;border:none;padding:13px;border-radius:10px;font-weight:800;cursor:pointer;font-size:.95rem;">📋 Скопировать текст заявки</button>
+        <a href="${tgLink}" target="_blank" style="display:block;text-align:center;background:#0088cc;color:#fff;padding:13px;border-radius:10px;font-weight:800;text-decoration:none;font-size:.95rem;">💬 Открыть Telegram и написать мне</a>
+        <p style="color:#6b7280;font-size:.8rem;text-align:center;margin:0;">1. Нажмите «Скопировать» → 2. Нажмите «Открыть Telegram» → 3. Вставьте текст в чат и отправьте. Я пришлю файл инструкции.</p>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  document.getElementById('copyBtn').onclick = async () => {
+    try{
+      await navigator.clipboard.writeText(text);
+      const b = document.getElementById('copyBtn');
+      b.textContent = '✅ Текст скопирован!';
+      setTimeout(() => { b.textContent = '📋 Скопировать текст заявки'; }, 2000);
+    }catch(e){
+      alert('Скопируйте вручную:\n\n' + text);
+    }
+  };
+}
+
+/* ============================================================
+   3D-ВЬЮЕР
+   ============================================================ */
+let threeScene, threeCamera, threeRenderer, threeModel;
+
+function open3DViewer(setId){
+  const set = getSetById(setId);
+  if(!set) return;
+  if(!set.modelUrl){ alert('3D-модель ещё не загружена.'); return; }
+  if(!window.THREE || !THREE.GLTFLoader){ alert('3D загружается, попробуйте через секунду'); return; }
+
+  const old = document.getElementById('viewer3d');
+  if(old) old.remove();
+
+  const modal = document.createElement('div');
+  modal.id = 'viewer3d';
+  modal.style.cssText = `position:fixed;inset:0;z-index:500;background:rgba(15,18,30,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;`;
+  modal.innerHTML = `
+    <div style="position:absolute;top:20px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;color:#fff;z-index:10;">
+      <div>
+        <h2 style="font-weight:900;font-size:1.2rem;margin:0;">${set.emoji} ${set.name}</h2>
+        <p style="color:#9aa3b8;font-size:.85rem;margin:4px 0 0;">3D-модель · вращайте мышью или пальцем</p>
+      </div>
+      <button onclick="close3DViewer()" style="background:#fff;color:#1a1a2e;border:none;width:42px;height:42px;border-radius:50%;font-size:1.2rem;cursor:pointer;font-weight:800;">✕</button>
+    </div>
+    <div id="canvas3d" style="width:100%;max-width:800px;height:70vh;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#1a1a2e,#0b3d2e);"></div>
+    <div id="loading3d" style="position:absolute;color:#fff;font-size:1rem;background:rgba(0,0,0,.6);padding:12px 24px;border-radius:10px;">⏳ Загружаю модель...</div>
+  `;
+  document.body.appendChild(modal);
+  document.body.style.overflow = 'hidden';
+
+  const container = document.getElementById('canvas3d');
+  const width = container.clientWidth;
+  const height = container.clientHeight;
+
+  threeScene = new THREE.Scene();
+  threeScene.background = new THREE.Color(0x1a1a2e);
+  threeCamera = new THREE.PerspectiveCamera(45, width/height, 0.1, 1000);
+  threeCamera.position.set(5, 4, 6);
+  threeRenderer = new THREE.WebGLRenderer({ antialias: true });
+  threeRenderer.setSize(width, height);
+  threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  container.appendChild(threeRenderer.domElement);
+
+  threeScene.add(new THREE.AmbientLight(0xffffff, 0.7));
+  const dir = new THREE.DirectionalLight(0xffffff, 1);
+  dir.position.set(5, 10, 7);
+  threeScene.add(dir);
+  const fill = new THREE.DirectionalLight(0xffcf00, 0.4);
+  fill.position.set(-5, 3, -5);
+  threeScene.add(fill);
+
+  const controls = new THREE.OrbitControls(threeCamera, threeRenderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 1.5;
+  controls.minDistance = 1;
+  controls.maxDistance = 20;
+
+  const loader = new THREE.GLTFLoader();
+  loader.load(
+    set.modelUrl,
+    (gltf) => {
+      if(threeModel) threeScene.remove(threeModel);
+      threeModel = gltf.scene;
+      threeModel.traverse(obj => { if(obj.isMesh) obj.castShadow = true; });
+      const box = new THREE.Box3().setFromObject(threeModel);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+      threeModel.position.sub(center);
+      const maxDim = Math.max(size.x, size.y, size.z);
+      threeModel.scale.setScalar(4 / maxDim);
+      threeScene.add(threeModel);
+      const nb = new THREE.Box3().setFromObject(threeModel);
+      const ns = nb.getSize(new THREE.Vector3());
+      const nc = nb.getCenter(new THREE.Vector3());
+      const dist = Math.max(ns.x, ns.y, ns.z) * 1.8;
+      threeCamera.position.set(dist, dist * 0.8, dist);
+      controls.target.copy(nc);
+      controls.update();
+      document.getElementById('loading3d').style.display = 'none';
+    },
+    (progress) => {
+      const pct = Math.round((progress.loaded / progress.total) * 100);
+      const el = document.getElementById('loading3d');
+      if(el) el.textContent = `⏳ Загружаю модель... ${pct}%`;
+    },
+    (error) => {
+      document.getElementById('loading3d').textContent = '❌ Не удалось загрузить модель';
+      document.getElementById('loading3d').style.color = '#ff6b6b';
+    }
+  );
+
+  function animate(){
+    requestAnimationFrame(animate);
+    controls.update();
+    threeRenderer.render(threeScene, threeCamera);
+  }
+  animate();
+  window.addEventListener('resize', () => {
+    const w = container.clientWidth, h = container.clientHeight;
+    threeCamera.aspect = w/h;
+    threeCamera.updateProjectionMatrix();
+    threeRenderer.setSize(w, h);
+  });
+}
+function close3DViewer(){
+  const v = document.getElementById('viewer3d');
+  if(v) v.remove();
+  document.body.style.overflow = '';
+  if(threeRenderer){ threeRenderer.dispose(); threeRenderer = null; }
+  threeScene = null; threeCamera = null; threeModel = null;
+}
+
+/* ============================================================
+   АДМИНКА (только ?admin=1)
+   ============================================================ */
+function injectAdminUI(){
+  const params = new URLSearchParams(window.location.search);
+  if(params.get('admin') === '1'){
+    const btn = document.createElement('button');
+    btn.textContent = '🔒 Админ';
+    btn.style.cssText = `position:fixed;bottom:20px;right:20px;z-index:200;background:#1a1a2e;color:#fff;border:none;padding:12px 20px;border-radius:999px;font-weight:800;cursor:pointer;font-size:.9rem;box-shadow:0 6px 20px rgba(0,0,0,.3);`;
+    btn.onclick = () => {
+      const pass = prompt('Введите пароль администратора:');
+      if(pass === ADMIN_PASSWORD) openAdminPanel();
+      else if(pass !== null) alert('Неверный пароль');
+    };
+    document.body.appendChild(btn);
+  }
+}
+
+function openAdminPanel(){
+  const existing = document.getElementById('adminPanel');
+  if(existing) existing.remove();
+  const panel = document.createElement('div');
+  panel.id = 'adminPanel';
+  panel.style.cssText = `position:fixed;inset:0;z-index:300;background:rgba(15,18,30,.9);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto;`;
+  panel.innerHTML = `
+    <div style="background:#fff;border-radius:20px;max-width:720px;width:100%;padding:30px;max-height:92vh;overflow-y:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <h2 style="font-weight:900;">🔒 Панель администратора</h2>
+        <button onclick="document.getElementById('adminPanel').remove()" style="background:#f4f5f7;border:none;width:36px;height:36px;border-radius:50%;font-size:1.1rem;cursor:pointer;">✕</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:20px;border-bottom:2px solid #eef0f5;padding-bottom:8px;flex-wrap:wrap;">
+        <button class="adm-tab" id="tabInstr" style="background:#1a7f37;color:#fff;">📦 Инструкции</button>
+        <button class="adm-tab" id="tabSettings">⚙️ Настройки</button>
+        <button class="adm-tab" id="tabCategories">📂 Категории</button>
+      </div>
+      <div id="adminContent"></div>
+    </div>
+  `;
+  document.body.appendChild(panel);
+  document.getElementById('tabInstr').onclick = () => showAdminTab('instr');
+  document.getElementById('tabSettings').onclick = () => showAdminTab('settings');
+  document.getElementById('tabCategories').onclick = () => showAdminTab('categories');
+  showAdminTab('instr');
+}
+
+function showAdminTab(tab){
+  document.querySelectorAll('.adm-tab').forEach(b => { b.style.background='#f4f5f7'; b.style.color='#1f2937'; });
+  const active = document.getElementById(tab === 'instr' ? 'tabInstr' : tab === 'settings' ? 'tabSettings' : 'tabCategories');
+  active.style.background = '#1a7f37'; active.style.color = '#fff';
+  const content = document.getElementById('adminContent');
+  if(tab === 'instr') renderInstrTab(content);
+  else if(tab === 'settings') renderSettingsTab(content);
+  else renderCategoriesTab(content);
+}
+
+function renderInstrTab(content){
+  content.innerHTML = `
+    <h3 style="margin-bottom:10px;font-size:1rem;">Добавить инструкцию</h3>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <input id="admName" placeholder="Название модели" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
+      <select id="admCategory" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
+        ${categories.map(c => `<option value="${c.id}">${c.emoji} ${c.name}</option>`).join('')}
+      </select>
+      <input id="admParts" placeholder="Количество деталей" type="number" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
+      <input id="admAge" placeholder="Возраст, например 9+" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
+      <input id="admEmoji" placeholder="Эмодзи, например 🚗" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
+      <textarea id="admSteps" placeholder="Шаги инструкции — по одному на строку" rows="5" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;font-family:inherit;"></textarea>
+      <textarea id="admNote" placeholder="Совет / примечание" rows="2" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;font-family:inherit;"></textarea>
+      <div id="admPricePreview" style="padding:12px 16px;background:#e6f4ea;border-radius:8px;font-weight:800;color:#1a7f37;font-size:1rem;">💰 Цена: — ₽</div>
+      <div style="padding:12px;background:#f0f9ff;border-radius:8px;">
+        <label style="font-weight:700;font-size:.9rem;display:block;margin-bottom:8px;">🎮 3D-модель (.glb или .gltf)</label>
+        <input id="admModelFile" type="file" accept=".glb,.gltf" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:8px;font-size:.9rem;">
+        <div id="admModelPreview" style="margin-top:8px;font-size:.85rem;color:#1a7f37;font-weight:700;"></div>
+      </div>
+      <button id="admSave" style="background:#1a7f37;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800;cursor:pointer;">💾 Сохранить инструкцию</button>
+    </div>
+    <h3 style="margin:24px 0 10px;font-size:1rem;">Твои добавленные (можно удалять)</h3>
+    <div id="admList"></div>
+  `;
+
+  const partsInput = document.getElementById('admParts');
+  const catSelect = document.getElementById('admCategory');
+  const preview = document.getElementById('admPricePreview');
+  function updatePricePreview(){
+    const parts = parseInt(partsInput.value) || 0;
+    if(parts > 0) preview.textContent = '💰 Цена: ' + formatPrice(calculatePrice(parts, catSelect.value));
+    else preview.textContent = '💰 Цена: — ₽';
+  }
+  partsInput.addEventListener('input', updatePricePreview);
+  catSelect.addEventListener('change', updatePricePreview);
+
+  let uploadedModelUrl = null;
+  document.getElementById('admModelFile').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if(!file) return;
+    const prev = document.getElementById('admModelPreview');
+    if(file.size > 20 * 1024 * 1024){
+      prev.textContent = '❌ Файл больше 20 МБ'; prev.style.color = '#e3000b'; return;
+    }
+    prev.textContent = '⏳ Загружаю модель...'; prev.style.color = '#6b7280';
+    try{
+      uploadedModelUrl = await uploadModelFile(file);
+      prev.textContent = '✅ Модель готова: ' + file.name; prev.style.color = '#1a7f37';
+    }catch(err){
+      prev.textContent = '❌ Ошибка: ' + err.message; prev.style.color = '#e3000b';
+    }
+  });
+
+  function refreshList(){
+    const list = document.getElementById('admList');
+    if(customSets.length === 0){
+      list.innerHTML = '<p style="color:#6b7280;font-size:.9rem;">Пока ничего не добавлено.</p>';
+      return;
+    }
+    list.innerHTML = customSets.map(s => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#f4f5f7;border-radius:8px;margin-bottom:8px;gap:10px;">
+        <span style="flex:1;">${s.emoji} ${s.name} — <b>${formatPrice(s.price || calculatePrice(s.parts, s.category))}</b></span>
+        <button onclick="removeCustomSet('${s.id}')" style="background:#e3000b;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.8rem;font-weight:700;">🗑 Удалить</button>
+      </div>
+    `).join('');
+  }
+  refreshList();
+
+  document.getElementById('admSave').onclick = async () => {
+    const name = document.getElementById('admName').value.trim();
+    const parts = parseInt(document.getElementById('admParts').value) || 0;
+    const age = document.getElementById('admAge').value.trim() || '8+';
+    const emoji = document.getElementById('admEmoji').value.trim() || '🧱';
+    const category = document.getElementById('admCategory').value;
+    const stepsRaw = document.getElementById('admSteps').value.trim();
+    const note = document.getElementById('admNote').value.trim();
+    if(!name || !stepsRaw || !parts){ alert('Заполни название, количество деталей и шаги'); return; }
+    const steps = stepsRaw.split('\n').map(s => s.trim()).filter(Boolean);
+    const price = calculatePrice(parts, category);
+    const newSet = {
+      name, category, parts, age, emoji,
+      color: "linear-gradient(135deg,#1a7f37,#22c55e)",
+      tags: [CATEGORY_NAMES[category], 'Моё'],
+      ny: false, steps, note, price,
+      modelUrl: uploadedModelUrl || null
+    };
+    try{
+      await addToFirebase(newSet);
+      customSets = await loadFromFirebase();
+      document.getElementById('adminPanel').remove();
+      renderAll();
+      alert('✅ Инструкция сохранена! Цена: ' + formatPrice(price));
+    }catch(e){ alert('Ошибка сохранения: ' + e.message); }
+  };
+}
+
+async function removeCustomSet(id){
+  if(!confirm('Удалить эту инструкцию навсегда?')) return;
+  try{
+    await deleteFromFirebase(id);
+    customSets = await loadFromFirebase();
+    document.getElementById('adminPanel').remove();
+    openAdminPanel();
+    renderAll();
+  }catch(e){ alert('Ошибка удаления: ' + e.message); }
+}
+
+async function renderSettingsTab(content){
+  let settings = {
+    siteTitle: "Инструкции для моделей",
+    heroTitle: "Собери свою <span>модель</span>",
+    heroText: "Пошаговые инструкции: машины, мотоциклы, велосипеды, вертолёты и механизмы. Вращай 3D-модели, заказывай файлы.",
+    primaryColor: "#1a7f37",
+    accentColor: "#FFCF00"
+  };
+  if(firebaseReady){
+    try{
+      const doc = await db.collection('settings').doc('main').get();
+      if(doc.exists) settings = {...settings, ...doc.data()};
+    }catch(e){}
+  }
+  content.innerHTML = `
+    <h3 style="margin-bottom:10px;font-size:1rem;">⚙️ Настройки сайта</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <label style="font-weight:700;font-size:.9rem;">Название сайта (в шапке)</label>
+      <input id="setSiteTitle" value="${settings.siteTitle.replace(/"/g,'&quot;')}" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
+      <label style="font-weight:700;font-size:.9rem;">Заголовок на главной (можно HTML: &lt;span&gt;модель&lt;/span&gt;)</label>
+      <input id="setHeroTitle" value="${settings.heroTitle.replace(/"/g,'&quot;')}" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
+      <label style="font-weight:700;font-size:.9rem;">Подзаголовок на главной</label>
+      <textarea id="setHeroText" rows="3" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;font-family:inherit;">${settings.heroText}</textarea>
+      <label style="font-weight:700;font-size:.9rem;">Основной цвет (кнопки, фильтры)</label>
+      <input id="setPrimaryColor" type="color" value="${settings.primaryColor}" style="width:100%;height:44px;border:1px solid #ddd;border-radius:8px;">
+      <label style="font-weight:700;font-size:.9rem;">Акцентный цвет (цена, кнопки)</label>
+      <input id="setAccentColor" type="color" value="${settings.accentColor}" style="width:100%;height:44px;border:1px solid #ddd;border-radius:8px;">
+      <button id="setSave" style="background:#1a7f37;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800;cursor:pointer;">💾 Сохранить настройки</button>
+    </div>
+  `;
+  document.getElementById('setSave').onclick = async () => {
+    const newSettings = {
+      siteTitle: document.getElementById('setSiteTitle').value.trim(),
+      heroTitle: document.getElementById('setHeroTitle').value.trim(),
+      heroText: document.getElementById('setHeroText').value.trim(),
+      primaryColor: document.getElementById('setPrimaryColor').value,
+      accentColor: document.getElementById('setAccentColor').value
+    };
+    try{
+      if(firebaseReady){
+        await db.collection('settings').doc('main').set(newSettings);
+      }
+      applySettings(newSettings);
+      alert('✅ Настройки сохранены! Обновите страницу для проверки.');
+    }catch(e){ alert('Ошибка: ' + e.message); }
+  };
+}
+
+function renderCategoriesTab(content){
+  content.innerHTML = `
+    <h3 style="margin-bottom:10px;font-size:1rem;">📂 Категории (можно удалять)</h3>
+    <div id="catList"></div>
+    <h3 style="margin:24px 0 10px;font-size:1rem;">Добавить категорию</h3>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <input id="catName" placeholder="Название (например Корабли)" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
+      <input id="catEmoji" placeholder="Эмодзи (например 🚢)" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
+      <input id="catMultiplier" placeholder="Коэффициент цены (например 1.2)" type="number" step="0.05" value="1.0" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
+      <button id="catAdd" style="background:#1a7f37;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800;cursor:pointer;">➕ Добавить категорию</button>
+    </div>
+  `;
+  function refreshCatList(){
+    document.getElementById('catList').innerHTML = categories.map(c => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#f4f5f7;border-radius:8px;margin-bottom:8px;gap:10px;">
+        <span style="flex:1;">${c.emoji} ${c.name} — коэф. ${c.multiplier || 1.0}</span>
+        <button onclick="deleteCategory('${c.id}')" style="background:#e3000b;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.8rem;font-weight:700;">🗑 Удалить</button>
+      </div>
+    `).join('') || '<p style="color:#6b7280;font-size:.9rem;">Категорий нет.</p>';
+  }
+  refreshCatList();
+
+  document.getElementById('catAdd').onclick = async () => {
+    const name = document.getElementById('catName').value.trim();
+    const emoji = document.getElementById('catEmoji').value.trim() || '📦';
+    const multiplier = parseFloat(document.getElementById('catMultiplier').value) || 1.0;
+    if(!name){ alert('Введите название'); return; }
+    const id = 'cat_' + Date.now();
+    const newCat = {id, name, emoji, multiplier, order: categories.length + 1};
+    try{
+      if(firebaseReady){
+        await db.collection('categories').doc(id).set(newCat);
+      }
+      categories.push(newCat);
+      CATEGORY_NAMES[id] = name;
+      CATEGORY_MULTIPLIER[id] = multiplier;
+      refreshCatList();
+      renderFilters();
+      alert('✅ Категория добавлена!');
+    }catch(e){ alert('Ошибка: ' + e.message); }
+  };
+}
+
+async function deleteCategory(id){
+  if(!confirm('Удалить категорию? Инструкции в ней останутся, но пропадут из фильтра.')) return;
+  try{
+    if(firebaseReady){
+      await db.collection('categories').doc(id).delete();
+    }
+    categories = categories.filter(c => c.id !== id);
+    document.getElementById('adminPanel').remove();
+    openAdminPanel();
+    renderFilters();
+  }catch(e){ alert('Ошибка: ' + e.message); }
+}
+
+/* ============================================================
+   СТАРТ
+   ============================================================ */
+(async function init(){
+  createSnow();
+  createGarland();
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+  if(checkShutdown()) return;
+  await loadCategories();
+  await loadSettings();
+  customSets = await loadFromFirebase();
+  renderAll();
+  injectAdminUI();
+})();
+</script>
+
+</body>
+</html>
