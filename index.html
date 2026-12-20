@@ -174,12 +174,12 @@ const OWNER_TELEGRAM = "vanikbar";
 // 👇 ВСТАВЬ СВОИ ДАННЫЕ ИЗ FIREBASE
 const firebaseConfig = {
   apiKey: "AIzaSyB8J6tA64zdWeEej7O8JrvgtDCiLImdGOs",
- authDomain: "lego-instructions-39c56.firebaseapp.com",
- projectId: "lego-instructions-39c56",
- storageBucket: "lego-instructions-39c56.firebasestorage.app",
- messagingSenderId: "1007549317636",
- appId: "1:1007549317636:web:1fff657dcb48b77f1bab51",
- measurementId: "G-ZT4304ZGDP"
+  authDomain: "lego-instructions-39c56.firebaseapp.com",
+  projectId: "lego-instructions-39c56",
+  storageBucket: "lego-instructions-39c56.firebasestorage.app",
+  messagingSenderId: "1007549317636",
+  appId: "1:1007549317636:web:1fff657dcb48b77f1bab51",
+  measurementId: "G-ZT4304ZGDP"
 };
 
 /* ============================================================
@@ -447,7 +447,7 @@ document.getElementById('modalOverlay').addEventListener('click', e => {
 document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
 
 /* ============================================================
-   ПОКУПКА ЧЕРЕЗ ЛИЧНЫЙ TELEGRAM (БЕЗ БОТА)
+   ФОРМА ЗАЯВКИ НА САЙТЕ (сохраняется в Firebase)
    ============================================================ */
 function openBuyModal(set){
   if(!set) return;
@@ -455,39 +455,59 @@ function openBuyModal(set){
   if(old) old.remove();
 
   const price = formatPrice(set.price || calculatePrice(set.parts, set.category));
-  const text = `Здравствуйте! Хочу купить инструкцию «${set.name}» (${set.parts} деталей) за ${price}.`;
-  const tgLink = `https://t.me/${OWNER_TELEGRAM}`;
-
   const modal = document.createElement('div');
   modal.id = 'buyModal';
   modal.style.cssText = `position:fixed;inset:0;z-index:400;background:rgba(15,18,30,.85);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto;`;
   modal.innerHTML = `
     <div style="background:#fff;border-radius:20px;max-width:480px;width:100%;padding:30px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-        <h2 style="font-weight:900;font-size:1.2rem;">📩 Покупка инструкции</h2>
+        <h2 style="font-weight:900;font-size:1.2rem;">📩 Заявка на инструкцию</h2>
         <button onclick="document.getElementById('buyModal').remove()" style="background:#f4f5f7;border:none;width:36px;height:36px;border-radius:50%;font-size:1.1rem;cursor:pointer;">✕</button>
       </div>
-      <p style="color:#6b7280;font-size:.9rem;margin-bottom:16px;">
+      <p style="color:#6b7280;font-size:.9rem;margin-bottom:14px;">
         Набор: <b>${set.emoji} ${set.name}</b><br>
         Цена: <b style="color:#1a7f37;">${price}</b>
       </p>
       <div style="display:flex;flex-direction:column;gap:10px;">
-        <button id="copyBtn" style="background:#FFCF00;color:#1a1a2e;border:none;padding:13px;border-radius:10px;font-weight:800;cursor:pointer;font-size:.95rem;">📋 Скопировать текст заявки</button>
-        <a href="${tgLink}" target="_blank" style="display:block;text-align:center;background:#0088cc;color:#fff;padding:13px;border-radius:10px;font-weight:800;text-decoration:none;font-size:.95rem;">💬 Открыть Telegram и написать мне</a>
-        <p style="color:#6b7280;font-size:.8rem;text-align:center;margin:0;">1. Нажмите «Скопировать» → 2. Нажмите «Открыть Telegram» → 3. Вставьте текст в чат и отправьте. Я пришлю файл инструкции.</p>
+        <input id="buyContact" placeholder="Ваше имя или @ник в Telegram" style="padding:12px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
+        <textarea id="buyComment" placeholder="Комментарий (необязательно)" rows="3" style="padding:12px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;font-family:inherit;"></textarea>
+        <button id="buySubmit" style="background:#1a7f37;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800;cursor:pointer;font-size:.95rem;">📨 Отправить заявку</button>
+        <a href="https://t.me/${OWNER_TELEGRAM}" target="_blank" style="display:block;text-align:center;background:#0088cc;color:#fff;padding:13px;border-radius:10px;font-weight:800;text-decoration:none;font-size:.95rem;">💬 Написать напрямую в Telegram</a>
+        <p style="color:#6b7280;font-size:.8rem;text-align:center;margin:0;">После отправки заявка сохранится на сайте, а я свяжусь с вами.</p>
       </div>
     </div>
   `;
   document.body.appendChild(modal);
 
-  document.getElementById('copyBtn').onclick = async () => {
+  document.getElementById('buySubmit').onclick = async () => {
+    const contact = document.getElementById('buyContact').value.trim();
+    const comment = document.getElementById('buyComment').value.trim();
+    if(!contact){ alert('Укажите имя или ник в Telegram'); return; }
+
+    const data = {
+      setId: set.id,
+      setName: `${set.emoji} ${set.name}`,
+      price: set.price || calculatePrice(set.parts, set.category),
+      contact,
+      comment,
+      time: new Date().toLocaleString('ru-RU')
+    };
+
+    const btn = document.getElementById('buySubmit');
+    btn.disabled = true; btn.textContent = 'Отправляю...';
     try{
-      await navigator.clipboard.writeText(text);
-      const b = document.getElementById('copyBtn');
-      b.textContent = '✅ Текст скопирован!';
-      setTimeout(() => { b.textContent = '📋 Скопировать текст заявки'; }, 2000);
+      if(firebaseReady){
+        await db.collection('requests').add({...data, createdAt: firebase.firestore.FieldValue.serverTimestamp()});
+      } else {
+        const l = JSON.parse(localStorage.getItem('lego_requests') || '[]');
+        l.push({...data, id: 'local_' + Date.now()});
+        localStorage.setItem('lego_requests', JSON.stringify(l));
+      }
+      modal.remove();
+      alert('✅ Заявка отправлена! Я свяжусь с вами.');
     }catch(e){
-      alert('Скопируйте вручную:\n\n' + text);
+      alert('Ошибка: ' + e.message);
+      btn.disabled = false; btn.textContent = '📨 Отправить заявку';
     }
   };
 }
@@ -641,6 +661,7 @@ function openAdminPanel(){
         <button class="adm-tab" id="tabInstr" style="background:#1a7f37;color:#fff;">📦 Инструкции</button>
         <button class="adm-tab" id="tabSettings">⚙️ Настройки</button>
         <button class="adm-tab" id="tabCategories">📂 Категории</button>
+        <button class="adm-tab" id="tabRequests">📩 Заявки</button>
       </div>
       <div id="adminContent"></div>
     </div>
@@ -649,17 +670,23 @@ function openAdminPanel(){
   document.getElementById('tabInstr').onclick = () => showAdminTab('instr');
   document.getElementById('tabSettings').onclick = () => showAdminTab('settings');
   document.getElementById('tabCategories').onclick = () => showAdminTab('categories');
+  document.getElementById('tabRequests').onclick = () => showAdminTab('requests');
   showAdminTab('instr');
 }
 
 function showAdminTab(tab){
   document.querySelectorAll('.adm-tab').forEach(b => { b.style.background='#f4f5f7'; b.style.color='#1f2937'; });
-  const active = document.getElementById(tab === 'instr' ? 'tabInstr' : tab === 'settings' ? 'tabSettings' : 'tabCategories');
+  const active = document.getElementById(
+    tab === 'instr' ? 'tabInstr' :
+    tab === 'settings' ? 'tabSettings' :
+    tab === 'categories' ? 'tabCategories' : 'tabRequests'
+  );
   active.style.background = '#1a7f37'; active.style.color = '#fff';
   const content = document.getElementById('adminContent');
   if(tab === 'instr') renderInstrTab(content);
   else if(tab === 'settings') renderSettingsTab(content);
-  else renderCategoriesTab(content);
+  else if(tab === 'categories') renderCategoriesTab(content);
+  else renderRequestsTab(content);
 }
 
 function renderInstrTab(content){
@@ -870,6 +897,49 @@ async function deleteCategory(id){
     document.getElementById('adminPanel').remove();
     openAdminPanel();
     renderFilters();
+  }catch(e){ alert('Ошибка: ' + e.message); }
+}
+
+async function renderRequestsTab(content){
+  content.innerHTML = '<h3 style="margin-bottom:10px;font-size:1rem;">📩 Заявки покупателей</h3><div id="reqList">⏳ Загружаю...</div>';
+  let list = [];
+  if(firebaseReady){
+    try{
+      const snap = await db.collection('requests').orderBy('createdAt','desc').limit(100).get();
+      list = snap.docs.map(d => ({id:d.id, ...d.data()}));
+    }catch(e){ console.warn(e); }
+  } else {
+    list = JSON.parse(localStorage.getItem('lego_requests') || '[]');
+  }
+
+  const el = document.getElementById('reqList');
+  if(!list.length){ el.innerHTML = '<p style="color:#6b7280;font-size:.9rem;">Заявок пока нет.</p>'; return; }
+
+  el.innerHTML = list.map(r => `
+    <div style="padding:12px 14px;background:#f4f5f7;border-radius:8px;margin-bottom:8px;">
+      <div style="font-weight:800;">${r.setName || 'Набор'} — ${formatPrice(r.price || 0)}</div>
+      <div style="font-size:.9rem;margin-top:4px;">👤 ${r.contact || '—'}</div>
+      <div style="font-size:.85rem;color:#6b7280;">💬 ${r.comment || 'без комментария'}</div>
+      <div style="font-size:.75rem;color:#9aa3b8;margin-top:4px;">🕐 ${r.time || ''}</div>
+      <div style="margin-top:8px;display:flex;gap:8px;">
+        ${r.contact && r.contact.startsWith('@') ? `<a href="https://t.me/${r.contact.replace('@','')}" target="_blank" style="background:#0088cc;color:#fff;padding:6px 12px;border-radius:6px;text-decoration:none;font-size:.8rem;font-weight:700;">💬 Написать в Telegram</a>` : ''}
+        <button onclick="deleteRequest('${r.id}')" style="background:#e3000b;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.8rem;font-weight:700;">🗑 Удалить</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function deleteRequest(id){
+  if(!confirm('Удалить заявку?')) return;
+  try{
+    if(firebaseReady) await db.collection('requests').doc(id).delete();
+    else {
+      let l = JSON.parse(localStorage.getItem('lego_requests') || '[]').filter(x => x.id !== id);
+      localStorage.setItem('lego_requests', JSON.stringify(l));
+    }
+    document.getElementById('adminPanel').remove();
+    openAdminPanel();
+    showAdminTab('requests');
   }catch(e){ alert('Ошибка: ' + e.message); }
 }
 
