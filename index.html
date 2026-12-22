@@ -19,13 +19,11 @@
   header{background:linear-gradient(135deg,#0b3d2e 0%,#14532d 50%,#1a1a2e 100%);color:#fff;padding:0 0 70px;position:relative;overflow:hidden}
   header::before{content:"";position:absolute;width:400px;height:400px;background:radial-gradient(circle,#22c55e,transparent 70%);top:-150px;right:-100px;opacity:.35;border-radius:50%}
   .nav{max-width:1200px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.5rem}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.5rem;cursor:pointer}
   .logo .brick{width:34px;height:34px;border-radius:6px;background:var(--red);position:relative;box-shadow:0 3px 0 #a80006}
   .logo .brick::before,.logo .brick::after{content:"";position:absolute;top:-7px;width:11px;height:11px;border-radius:50%;background:var(--red);box-shadow:inset 0 -2px 0 #a80006}
   .logo .brick::before{left:4px}
   .logo .brick::after{right:4px}
-  .nav-links{display:flex;gap:28px;list-style:none}
-  .nav-links a{color:#d7f5e2;text-decoration:none;font-weight:600;font-size:.95rem}
   .hero{max-width:1200px;margin:0 auto;padding:40px 24px 0;position:relative;z-index:2;text-align:center}
   .tree{font-size:4.5rem;line-height:1;display:inline-block;animation:sway 3s ease-in-out infinite;margin-bottom:10px}
   @keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
@@ -39,13 +37,21 @@
   .cd-item{text-align:center}
   .cd-num{font-size:1.8rem;font-weight:900;color:var(--yellow);line-height:1}
   .cd-label{font-size:.75rem;color:#a9c7b8;text-transform:uppercase;letter-spacing:1px}
+  .stats-bar{display:flex;justify-content:center;gap:20px;margin:26px auto 0;flex-wrap:wrap}
+  .stat-item{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:14px 22px;text-align:center;min-width:140px}
+  .stat-num{font-size:1.6rem;font-weight:900;color:var(--yellow);line-height:1}
+  .stat-label{font-size:.75rem;color:#a9c7b8;text-transform:uppercase;letter-spacing:1px}
   main{max-width:1200px;margin:0 auto;padding:60px 24px}
   .section-title{text-align:center;margin-bottom:14px;font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:900}
   .section-sub{text-align:center;color:var(--gray);margin-bottom:40px}
-  .filters{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:44px}
-  .filter-btn{border:2px solid #e2e5ec;background:#fff;padding:9px 22px;border-radius:999px;font-weight:700;font-size:.9rem;cursor:pointer;color:#374151;transition:.2s}
-  .filter-btn:hover{border-color:var(--green);color:var(--green)}
-  .filter-btn.active{background:var(--green);border-color:var(--green);color:#fff}
+  .back-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid #e2e5ec;border-radius:999px;padding:9px 22px;font-weight:700;font-size:.9rem;cursor:pointer;color:#374151;margin-bottom:26px;transition:.2s}
+  .back-btn:hover{border-color:var(--green);color:var(--green)}
+  .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+  .cat-card{background:#fff;border-radius:20px;padding:30px 22px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.07);cursor:pointer;transition:.3s;border:2px solid transparent}
+  .cat-card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(0,0,0,.14);border-color:var(--green)}
+  .cat-card .cat-emoji{font-size:3.4rem;line-height:1;margin-bottom:12px;display:block}
+  .cat-card h3{font-size:1.25rem;font-weight:900;margin-bottom:6px}
+  .cat-card .cat-count{color:var(--gray);font-size:.85rem}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px}
   .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.07);transition:.3s;display:flex;flex-direction:column;position:relative}
   .card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(0,0,0,.14)}
@@ -53,6 +59,8 @@
   .card-img .badge{position:absolute;top:12px;left:12px;background:#fff;border-radius:8px;padding:3px 10px;font-size:.75rem;font-weight:800;color:#374151}
   .card-img .ny-flag{position:absolute;top:12px;right:12px;background:var(--red);color:#fff;border-radius:8px;padding:3px 9px;font-size:.7rem;font-weight:800}
   .card-img .price-tag{position:absolute;bottom:12px;right:12px;background:#fff;color:#1a7f37;border-radius:8px;padding:4px 12px;font-size:.95rem;font-weight:900}
+  .card-img .discount-badge{position:absolute;bottom:12px;left:12px;background:#e3000b;color:#fff;border-radius:8px;padding:3px 9px;font-size:.72rem;font-weight:800;box-shadow:0 2px 8px rgba(227,0,11,.4)}
+  .old-price{text-decoration:line-through;color:#9aa3b8;font-size:.8em;font-weight:600;margin-right:5px}
   .card-body{padding:18px 20px 22px;flex:1;display:flex;flex-direction:column}
   .card-body h3{font-size:1.05rem;font-weight:800;margin-bottom:6px}
   .card-meta{color:var(--gray);font-size:.85rem;margin-bottom:14px}
@@ -78,13 +86,25 @@
   #shutdown h1{font-size:clamp(1.8rem,5vw,3rem);font-weight:900;margin-bottom:14px}
   #shutdown p{color:#b8d4c4;max-width:520px;font-size:1.05rem}
   .adm-tab{padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:700;font-size:.9rem;background:#f4f5f7;border:none;color:#1f2937}
+  .reviews-section{margin-top:60px;padding-top:40px;border-top:2px dashed #e2e5ec}
+  .reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-top:24px}
+  .review-card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(0,0,0,.07)}
+  .review-photo{width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:12px;cursor:pointer}
+  .review-stars{color:#FFCF00;font-size:1.1rem;margin-bottom:6px;letter-spacing:2px}
+  .review-name{font-weight:800;margin-bottom:4px;font-size:.95rem}
+  .review-text{font-size:.9rem;color:#4b5563;margin-bottom:8px;word-break:break-word}
+  .review-date{font-size:.75rem;color:#9aa3b8}
+  .music-btn{position:fixed;bottom:20px;left:20px;z-index:200;background:#1a1a2e;color:#fff;border:none;padding:12px 18px;border-radius:999px;font-weight:800;cursor:pointer;font-size:.9rem;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:.2s}
+  .music-btn.playing{background:#1a7f37}
+  #fireworksCanvas{position:fixed;inset:0;z-index:998;pointer-events:none;display:none}
   @media(max-width:640px){
-    .nav-links{display:none}
     .hero{padding-top:20px}
     .search-box{flex-direction:column}
     .search-box button{padding:13px}
     .modal-head,.modal-body{padding-left:20px;padding-right:20px}
     .countdown{gap:16px}
+    .stats-bar{gap:12px}
+    .stat-item{min-width:110px;padding:10px 14px}
   }
 </style>
 </head>
@@ -92,6 +112,7 @@
 
 <div class="snow" id="snow"></div>
 <div class="garland" id="garland"></div>
+<canvas id="fireworksCanvas"></canvas>
 
 <div id="shutdown">
   <div class="icon">🎄</div>
@@ -101,15 +122,11 @@
 
 <header>
   <nav class="nav">
-    <div class="logo"><div class="brick"></div><span id="siteTitle">Инструкции для моделей</span></div>
-    <ul class="nav-links">
-      <li><a href="#catalog">Каталог</a></li>
-      <li><a href="#catalog">Новинки</a></li>
-    </ul>
+    <div class="logo" onclick="goHome()"><div class="brick"></div><span id="siteTitle">Инструкции для моделей</span></div>
   </nav>
   <div class="hero">
     <div class="tree">🎄</div>
-    <div style="display:inline-block;background:#E3000B;color:#fff;font-weight:800;font-size:.85rem;padding:6px 18px;border-radius:999px;margin-bottom:18px">🎅 Новогодний выпуск 2027</div>
+    <div style="display:inline-block;background:#E3000B;color:#fff;font-weight:800;font-size:.85rem;padding:6px 18px;border-radius:999px;margin-bottom:18px">🎅 Новогодний выпуск 2027 · СКИДКИ до 20 января</div>
     <h1 id="heroTitle">Собери свою <span>модель</span></h1>
     <p id="heroText">Пошаговые инструкции: машины, мотоциклы, велосипеды, вертолёты и механизмы. Вращай 3D-модели, заказывай файлы.</p>
     <div class="search-box">
@@ -117,20 +134,19 @@
       <button onclick="applySearch()">Найти</button>
     </div>
     <div class="countdown">
-      <div class="cd-item"><div class="cd-num" id="cd-days">—</div><div class="cd-label">дней</div></div>
+      <div class="cd-item"><div class="cd-num" id="cd-days">—</div><div class="cd-label">дней до конца</div></div>
       <div class="cd-item"><div class="cd-num" id="cd-hours">—</div><div class="cd-label">часов</div></div>
       <div class="cd-item"><div class="cd-num" id="cd-mins">—</div><div class="cd-label">минут</div></div>
       <div class="cd-item"><div class="cd-num" id="cd-secs">—</div><div class="cd-label">секунд</div></div>
     </div>
+    <div class="stats-bar">
+      <div class="stat-item"><div class="stat-num" id="statVisits">0</div><div class="stat-label">👥 посетителей</div></div>
+      <div class="stat-item"><div class="stat-num" id="statPurchases">0</div><div class="stat-label">🛒 покупок</div></div>
+    </div>
   </div>
 </header>
 
-<main>
-  <h2 class="section-title" id="catalog">🎁 Каталог инструкций</h2>
-  <p class="section-sub">Выбери категорию и найди нужную модель</p>
-  <div class="filters" id="filters"></div>
-  <div class="grid" id="grid"></div>
-</main>
+<main id="mainArea"></main>
 
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal">
@@ -154,6 +170,9 @@
   <p>Новогодний выпуск. Учебный проект. LEGO® — товарный знак LEGO Group, сайт не аффилирован с ней.</p>
 </footer>
 
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()" style="display:none">🎵 Музыка</button>
+<audio id="bgMusic" loop preload="none"></audio>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
@@ -167,11 +186,10 @@
    ============================================================ */
 const SHUTDOWN_DATE = new Date('2027-01-20T00:00:00');
 const ADMIN_PASSWORD = "MyLeg0S998864202!?x2027v";
-
-// 👇 ВСТАВЬ СВОЙ НИК В TELEGRAM (без @)
 const OWNER_TELEGRAM = "vanikbar";
+const DEFAULT_MUSIC_URL = "music.mp3";
+const DEFAULT_DISCOUNT = 20;
 
-// 👇 ВСТАВЬ СВОИ ДАННЫЕ ИЗ FIREBASE
 const firebaseConfig = {
   apiKey: "AIzaSyB8J6tA64zdWeEej7O8JrvgtDCiLImdGOs",
   authDomain: "lego-instructions-39c56.firebaseapp.com",
@@ -180,6 +198,19 @@ const firebaseConfig = {
   messagingSenderId: "1007549317636",
   appId: "1:1007549317636:web:1fff657dcb48b77f1bab51",
   measurementId: "G-ZT4304ZGDP"
+};
+
+/* ============================================================
+   ГЛОБАЛЬНЫЕ НАСТРОЙКИ
+   ============================================================ */
+let SETTINGS = {
+  siteTitle: "Инструкции для моделей",
+  heroTitle: "Собери свою <span>модель</span>",
+  heroText: "Пошаговые инструкции: машины, мотоциклы, велосипеды, вертолёты и механизмы. Вращай 3D-модели, заказывай файлы.",
+  primaryColor: "#1a7f37",
+  accentColor: "#FFCF00",
+  discount: DEFAULT_DISCOUNT,
+  musicUrl: DEFAULT_MUSIC_URL
 };
 
 /* ============================================================
@@ -194,6 +225,25 @@ function calculatePrice(parts, category){
   return Math.round(parts * PRICE_PER_PART * mult / 10) * 10;
 }
 function formatPrice(p){ return p.toLocaleString('ru-RU') + ' ₽'; }
+function getActiveDiscount(){
+  if(new Date() >= SHUTDOWN_DATE) return 0;
+  return SETTINGS.discount || 0;
+}
+function getPriceInfo(parts, category, customPrice){
+  const base = customPrice || calculatePrice(parts, category);
+  const d = getActiveDiscount();
+  if(d > 0){
+    const final = Math.round(base * (1 - d/100) / 10) * 10;
+    return { original: base, final, discount: d };
+  }
+  return { original: base, final: base, discount: 0 };
+}
+function priceHtml(priceInfo){
+  if(priceInfo.discount > 0){
+    return `<span class="old-price">${formatPrice(priceInfo.original)}</span>${formatPrice(priceInfo.final)}`;
+  }
+  return formatPrice(priceInfo.final);
+}
 
 /* ============================================================
    FIREBASE
@@ -217,6 +267,7 @@ function checkShutdown(){
     document.body.style.overflow = 'hidden';
     document.getElementById('snow').style.display = 'none';
     document.getElementById('garland').style.display = 'none';
+    document.getElementById('musicBtn').style.display = 'none';
     return true;
   }
   return false;
@@ -268,7 +319,6 @@ const BASE_CATEGORIES = [
   {id:'heli', name:'Вертолёты', emoji:'🚁', multiplier:1.3, order:4},
   {id:'mech', name:'Механизмы', emoji:'⚙️', multiplier:1.1, order:5}
 ];
-
 const BASE_SETS = [
   {id:1,name:"Спортивный автомобиль",category:"car",parts:520,age:"9+",emoji:"🏎️",color:"linear-gradient(135deg,#dc2626,#f97316)",tags:["Машины","Гонки"],ny:true,steps:["Соберите шасси.","Установите колёса.","Смонтируйте спойлер.","Добавьте кабину.","Соберите моторный отсек."],note:"Для гонок используйте ровную поверхность."},
   {id:2,name:"Спортивный мотоцикл",category:"moto",parts:380,age:"8+",emoji:"🏍️",color:"linear-gradient(135deg,#1e293b,#ef4444)",tags:["Мотоциклы"],ny:false,steps:["Соберите раму.","Установите переднее колесо.","Заднее колесо и цепь.","Смонтируйте двигатель.","Добавьте сиденье и руль."],note:"Проверьте вращение колёс."},
@@ -282,9 +332,10 @@ const BASE_SETS = [
 
 let categories = [];
 let customSets = [];
+let customReviews = [];
 
 /* ============================================================
-   КАТЕГОРИИ
+   ЗАГРУЗКА ДАННЫХ
    ============================================================ */
 async function loadCategories(){
   if(firebaseReady){
@@ -298,32 +349,13 @@ async function loadCategories(){
     CATEGORY_NAMES[c.id] = c.name;
     CATEGORY_MULTIPLIER[c.id] = c.multiplier || 1.0;
   });
-  renderFilters();
 }
-
-function renderFilters(){
-  const filters = document.getElementById('filters');
-  if(!filters) return;
-  filters.innerHTML = `<button class="filter-btn active" data-filter="all">Все</button>` +
-    categories.map(c => `<button class="filter-btn" data-filter="${c.id}">${c.emoji} ${c.name}</button>`).join('');
-  document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentFilter = btn.dataset.filter;
-      renderAll();
-    });
-  });
-}
-
-/* ============================================================
-   НАСТРОЙКИ
-   ============================================================ */
 async function loadSettings(){
   if(!firebaseReady) return;
   try{
     const doc = await db.collection('settings').doc('main').get();
-    if(doc.exists) applySettings(doc.data());
+    if(doc.exists) SETTINGS = {...SETTINGS, ...doc.data()};
+    applySettings(SETTINGS);
   }catch(e){ console.warn(e); }
 }
 function applySettings(s){
@@ -333,16 +365,12 @@ function applySettings(s){
   if(s.primaryColor) document.documentElement.style.setProperty('--green', s.primaryColor);
   if(s.accentColor) document.documentElement.style.setProperty('--yellow', s.accentColor);
 }
-
-/* ============================================================
-   ИНСТРУКЦИИ
-   ============================================================ */
 async function loadFromFirebase(){
   if(!firebaseReady) return [];
   try{
     const snap = await db.collection('instructions').orderBy('createdAt','desc').get();
     return snap.docs.map(d => ({ id: d.id, ...d.data() }));
-  }catch(e){ console.warn(e); return []; }
+  }catch(e){ return []; }
 }
 async function addToFirebase(set){
   if(!firebaseReady) throw new Error('Firebase не настроен');
@@ -363,45 +391,333 @@ function getAllSets(){ return [...BASE_SETS, ...customSets]; }
 function getSetById(id){ return getAllSets().find(x => String(x.id) === String(id)); }
 
 /* ============================================================
-   РЕНДЕР КАРТОЧЕК
+   СЧЁТЧИКИ
    ============================================================ */
-const grid = document.getElementById('grid');
-let currentFilter = 'all';
-let currentSearch = '';
+async function loadStats(){
+  if(!firebaseReady) return;
+  try{
+    const ref = db.collection('stats').doc('main');
+    const doc = await ref.get();
+    if(!doc.exists){
+      await ref.set({visits: 0, purchases: 0});
+    }
+    if(!sessionStorage.getItem('visited')){
+      await ref.update({visits: firebase.firestore.FieldValue.increment(1)});
+      sessionStorage.setItem('visited','1');
+    }
+    const updated = await ref.get();
+    const d = updated.data();
+    document.getElementById('statVisits').textContent = (d.visits || 0).toLocaleString('ru-RU');
+    document.getElementById('statPurchases').textContent = (d.purchases || 0).toLocaleString('ru-RU');
+  }catch(e){ console.warn('stats error', e); }
+}
+async function incrementPurchases(){
+  if(!firebaseReady) return;
+  try{
+    await db.collection('stats').doc('main').set({
+      purchases: firebase.firestore.FieldValue.increment(1)
+    }, {merge: true});
+    const updated = await db.collection('stats').doc('main').get();
+    if(updated.exists){
+      document.getElementById('statPurchases').textContent = (updated.data().purchases || 0).toLocaleString('ru-RU');
+    }
+  }catch(e){ console.warn(e); }
+}
 
-function renderAll(){
-  const filtered = getAllSets().filter(s => {
-    const mc = currentFilter === 'all' || s.category === currentFilter;
-    const ms = s.name.toLowerCase().includes(currentSearch.toLowerCase());
-    return mc && ms;
-  });
-  if(filtered.length === 0){
-    grid.innerHTML = '<div class="empty">😕 Ничего не найдено.</div>';
-    return;
-  }
-  grid.innerHTML = filtered.map(s => {
-    const price = s.price || calculatePrice(s.parts, s.category);
-    const imgStyle = s.image
-      ? `background-image:url('${s.image}');background-size:cover;background-position:center`
-      : `background:${s.color}`;
+/* ============================================================
+   ОТЗЫВЫ
+   ============================================================ */
+async function loadReviews(){
+  if(!firebaseReady) return [];
+  try{
+    const snap = await db.collection('reviews').orderBy('createdAt','desc').limit(50).get();
+    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  }catch(e){ return []; }
+}
+async function uploadReviewPhoto(file){
+  if(!firebaseReady) throw new Error('Firebase не настроен');
+  const path = `models/review_${Date.now()}_${file.name}`;
+  const ref = storage.ref(path);
+  await ref.put(file);
+  return await ref.getDownloadURL();
+}
+async function addReviewToFirebase(review){
+  if(!firebaseReady) throw new Error('Firebase не настроен');
+  await db.collection('reviews').add({...review, createdAt: firebase.firestore.FieldValue.serverTimestamp()});
+}
+async function deleteReviewFromFirebase(id){
+  if(!firebaseReady) return;
+  await db.collection('reviews').doc(id).delete();
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderReviewsSection(){
+  const cards = customReviews.length === 0 ? '' : customReviews.map(r => {
+    const stars = '★'.repeat(r.rating || 5) + '☆'.repeat(5 - (r.rating || 5));
+    const photo = r.photoUrl ? `<img class="review-photo" src="${r.photoUrl}" onclick="window.open('${r.photoUrl}','_blank')">` : '';
     return `
-      <div class="card">
-        <div class="card-img" style="${imgStyle}" onclick="openModal('${s.id}')">
-          <span class="badge">${s.age}</span>
-          ${s.ny ? '<span class="ny-flag">🎄 Новинка</span>' : ''}
-          ${s.image ? '' : `<span>${s.emoji}</span>`}
-          <span class="price-tag">${formatPrice(price)}</span>
-        </div>
-        <div class="card-body">
-          <h3>${s.name}</h3>
-          <div class="card-meta">${s.parts} деталей · ${CATEGORY_NAMES[s.category] || s.category}</div>
-          <div class="card-tags">${(s.tags||[]).map(t => `<span class="tag">${t}</span>`).join('')}</div>
-          ${s.modelUrl ? `<button class="card-btn view3d" onclick="open3DViewer('${s.id}')">🎮 Смотреть 3D-модель</button>` : ''}
-          <button class="card-btn req" onclick="openBuyModal(getSetById('${s.id}'))">📩 Купить инструкцию</button>
-        </div>
+      <div class="review-card">
+        ${photo}
+        <div class="review-stars">${stars}</div>
+        <div class="review-name">${escapeHtml(r.name || 'Гость')}</div>
+        <div class="review-text">${escapeHtml(r.text || '')}</div>
+        <div class="review-date">${r.time || ''}</div>
       </div>
     `;
   }).join('');
+
+  return `
+    <section class="reviews-section">
+      <h2 class="section-title">⭐ Отзывы покупателей</h2>
+      <p class="section-sub">Оставьте отзыв — можно с фото</p>
+      <div style="text-align:center;margin-bottom:20px">
+        <button onclick="openReviewModal()" style="background:#1a7f37;color:#fff;border:none;padding:12px 26px;border-radius:10px;font-weight:800;cursor:pointer;font-size:1rem;">✍️ Оставить отзыв</button>
+      </div>
+      ${cards ? `<div class="reviews-grid">${cards}</div>` : '<p style="text-align:center;color:#9aa3b8;font-size:.9rem;">Пока нет отзывов — будьте первым!</p>'}
+    </section>
+  `;
+}
+
+function openReviewModal(){
+  const old = document.getElementById('reviewModal');
+  if(old) old.remove();
+  const modal = document.createElement('div');
+  modal.id = 'reviewModal';
+  modal.style.cssText = `position:fixed;inset:0;z-index:400;background:rgba(15,18,30,.85);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto;`;
+  modal.innerHTML = `
+    <div style="background:#fff;border-radius:20px;max-width:480px;width:100%;padding:30px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h2 style="font-weight:900;font-size:1.2rem;">✍️ Оставить отзыв</h2>
+        <button onclick="document.getElementById('reviewModal').remove()" style="background:#f4f5f7;border:none;width:36px;height:36px;border-radius:50%;font-size:1.1rem;cursor:pointer;">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <input id="revName" placeholder="Ваше имя" style="padding:12px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
+        <select id="revRating" style="padding:12px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
+          <option value="5">★★★★★ (5)</option>
+          <option value="4">★★★★☆ (4)</option>
+          <option value="3">★★★☆☆ (3)</option>
+          <option value="2">★★☆☆☆ (2)</option>
+          <option value="1">★☆☆☆☆ (1)</option>
+        </select>
+        <textarea id="revText" placeholder="Текст отзыва" rows="4" style="padding:12px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;font-family:inherit;"></textarea>
+        <label style="font-weight:700;font-size:.9rem;">Фото (необязательно)</label>
+        <input id="revPhoto" type="file" accept="image/*" style="padding:8px;border:1px solid #ddd;border-radius:8px;font-size:.9rem;">
+        <div id="revPhotoPreview" style="font-size:.85rem;color:#1a7f37;font-weight:700;"></div>
+        <button id="revSubmit" style="background:#1a7f37;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800;cursor:pointer;font-size:.95rem;">📨 Отправить отзыв</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  let photoUrl = null;
+  let uploading = false;
+  document.getElementById('revPhoto').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if(!file) return;
+    const prev = document.getElementById('revPhotoPreview');
+    if(file.size > 10 * 1024 * 1024){
+      prev.textContent = '❌ Фото больше 10 МБ'; prev.style.color = '#e3000b'; return;
+    }
+    uploading = true;
+    prev.textContent = '⏳ Загружаю фото...'; prev.style.color = '#6b7280';
+    try{
+      photoUrl = await uploadReviewPhoto(file);
+      prev.textContent = '✅ Фото готово'; prev.style.color = '#1a7f37';
+    }catch(err){
+      prev.textContent = '❌ Ошибка: ' + err.message; prev.style.color = '#e3000b';
+    }
+    uploading = false;
+  });
+
+  document.getElementById('revSubmit').onclick = async () => {
+    const name = document.getElementById('revName').value.trim();
+    const rating = parseInt(document.getElementById('revRating').value) || 5;
+    const text = document.getElementById('revText').value.trim();
+    if(!name || !text){ alert('Заполните имя и текст отзыва'); return; }
+    if(uploading){ alert('Подождите, фото ещё загружается'); return; }
+    const btn = document.getElementById('revSubmit');
+    btn.disabled = true; btn.textContent = 'Отправляю...';
+    try{
+      const review = { name, rating, text, photoUrl: photoUrl || null, time: new Date().toLocaleString('ru-RU') };
+      await addReviewToFirebase(review);
+      customReviews = await loadReviews();
+      modal.remove();
+      if(!currentCategory) render();
+      alert('✅ Спасибо за отзыв!');
+    }catch(e){
+      alert('Ошибка: ' + e.message);
+      btn.disabled = false; btn.textContent = '📨 Отправить отзыв';
+    }
+  };
+}
+
+/* ============================================================
+   РОУТИНГ
+   ============================================================ */
+let currentCategory = null;
+let currentSearch = '';
+const mainArea = document.getElementById('mainArea');
+
+function getParam(name){ return new URLSearchParams(window.location.search).get(name); }
+function setUrlParams(params){
+  const url = new URL(window.location.href);
+  url.search = '';
+  Object.entries(params).forEach(([k,v]) => { if(v) url.searchParams.set(k, v); });
+  const admin = getParam('admin');
+  if(admin === '1') url.searchParams.set('admin', '1');
+  window.history.replaceState({}, '', url);
+}
+function goHome(){
+  currentCategory = null;
+  currentSearch = '';
+  setUrlParams({});
+  render();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function openCategory(catId){
+  currentCategory = catId;
+  currentSearch = '';
+  setUrlParams({cat: catId});
+  render();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ============================================================
+   ПРЕВЬЮ 3D
+   ============================================================ */
+const thumbCache = {};
+async function renderModelThumb(modelUrl){
+  if(!modelUrl) return null;
+  if(thumbCache[modelUrl]) return thumbCache[modelUrl];
+  if(!window.THREE || !THREE.GLTFLoader) return null;
+  return new Promise((resolve) => {
+    const loader = new THREE.GLTFLoader();
+    loader.load(modelUrl, (gltf) => {
+      try{
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xf4f5f7);
+        const w = 400, h = 240;
+        const cam = new THREE.PerspectiveCamera(45, w/h, 0.1, 1000);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+        const dir = new THREE.DirectionalLight(0xffffff, 1);
+        dir.position.set(5, 10, 7); scene.add(dir);
+        const fill = new THREE.DirectionalLight(0xffcf00, 0.3);
+        fill.position.set(-5, 3, -5); scene.add(fill);
+        const model = gltf.scene;
+        model.traverse(o => { if(o.isMesh) o.castShadow = true; });
+        const box = new THREE.Box3().setFromObject(model);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        model.position.sub(center);
+        const maxDim = Math.max(size.x, size.y, size.z);
+        model.scale.setScalar(2.2 / maxDim);
+        scene.add(model);
+        const nb = new THREE.Box3().setFromObject(model);
+        const ns = nb.getSize(new THREE.Vector3());
+        const dist = Math.max(ns.x, ns.y, ns.z) * 2.0;
+        cam.position.set(dist * 0.9, dist * 0.6, dist * 0.9);
+        cam.lookAt(0, 0, 0);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: true });
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(1);
+        renderer.render(scene, cam);
+        const dataUrl = renderer.domElement.toDataURL('image/png');
+        renderer.dispose();
+        thumbCache[modelUrl] = dataUrl;
+        resolve(dataUrl);
+      }catch(e){ resolve(null); }
+    }, undefined, () => resolve(null));
+  });
+}
+
+/* ============================================================
+   РЕНДЕР
+   ============================================================ */
+function render(){
+  if(currentCategory) renderCategoryPage();
+  else renderHomePage();
+}
+
+function renderHomePage(){
+  const all = getAllSets();
+  const cards = categories.map(c => {
+    const count = all.filter(s => s.category === c.id).length;
+    return `
+      <div class="cat-card" onclick="openCategory('${c.id}')">
+        <span class="cat-emoji">${c.emoji}</span>
+        <h3>${c.name}</h3>
+        <div class="cat-count">${count} ${count === 1 ? 'модель' : count < 5 ? 'модели' : 'моделей'}</div>
+      </div>
+    `;
+  }).join('');
+
+  mainArea.innerHTML = `
+    <h2 class="section-title">📂 Разделы</h2>
+    <p class="section-sub">Выбери раздел — внутри будут модели и инструкции</p>
+    <div class="cat-grid">${cards}</div>
+    ${renderReviewsSection()}
+  `;
+}
+
+function renderCategoryPage(){
+  const cat = categories.find(c => c.id === currentCategory);
+  if(!cat && currentCategory !== 'all'){ goHome(); return; }
+  let sets = currentCategory === 'all'
+    ? getAllSets()
+    : getAllSets().filter(s => s.category === currentCategory);
+  if(currentSearch){
+    sets = sets.filter(s => s.name.toLowerCase().includes(currentSearch.toLowerCase()));
+  }
+  const title = currentCategory === 'all' ? '🔍 Все модели' : `${cat.emoji} ${cat.name}`;
+
+  const cardsHtml = sets.length === 0
+    ? '<div class="empty">😕 В этом разделе пока нет моделей.</div>'
+    : sets.map(s => {
+        const info = getPriceInfo(s.parts, s.category, s.price);
+        const imgStyle = s.image
+          ? `background-image:url('${s.image}');background-size:cover;background-position:center`
+          : `background:${s.color}`;
+        const showEmoji = !s.image && !s.modelUrl;
+        return `
+          <div class="card">
+            <div class="card-img" style="${imgStyle}" data-thumb-id="${s.id}" onclick="openModal('${s.id}')">
+              <span class="badge">${s.age}</span>
+              ${s.ny ? '<span class="ny-flag">🎄 Новинка</span>' : ''}
+              ${showEmoji ? `<span class="card-emoji">${s.emoji}</span>` : ''}
+              <span class="price-tag">${priceHtml(info)}</span>
+              ${info.discount > 0 ? `<span class="discount-badge">🔥 -${info.discount}%</span>` : ''}
+            </div>
+            <div class="card-body">
+              <h3>${s.name}</h3>
+              <div class="card-meta">${s.parts} деталей · ${CATEGORY_NAMES[s.category] || s.category}</div>
+              <div class="card-tags">${(s.tags||[]).map(t => `<span class="tag">${t}</span>`).join('')}</div>
+              <button class="card-btn req" onclick="openBuyModal(getSetById('${s.id}'))">📩 Купить инструкцию</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+  mainArea.innerHTML = `
+    <button class="back-btn" onclick="goHome()">← Все разделы</button>
+    <h2 class="section-title">${title}</h2>
+    <p class="section-sub">Модели в этом разделе: ${sets.length}</p>
+    <div class="grid">${cardsHtml}</div>
+  `;
+
+  sets.forEach(async s => {
+    if(!s.modelUrl) return;
+    const dataUrl = await renderModelThumb(s.modelUrl);
+    if(!dataUrl) return;
+    const imgEl = document.querySelector(`.card-img[data-thumb-id="${s.id}"]`);
+    if(!imgEl) return;
+    imgEl.style.backgroundImage = `url('${dataUrl}')`;
+    imgEl.style.backgroundSize = 'cover';
+    imgEl.style.backgroundPosition = 'center';
+    imgEl.style.backgroundRepeat = 'no-repeat';
+  });
 }
 
 /* ============================================================
@@ -409,30 +725,33 @@ function renderAll(){
    ============================================================ */
 function applySearch(){
   currentSearch = document.getElementById('searchInput').value.trim();
-  renderAll();
+  if(currentSearch && !currentCategory){
+    currentCategory = 'all';
+    setUrlParams({cat:'all'});
+  }
+  render();
+  const mainTop = mainArea.offsetTop;
+  window.scrollTo({top: mainTop - 60, behavior:'smooth'});
 }
 document.getElementById('searchInput').addEventListener('keydown', e => {
   if(e.key === 'Enter') applySearch();
 });
 
 /* ============================================================
-   МОДАЛЬНОЕ ОКНО ИНСТРУКЦИИ
+   МОДАЛКА ИНСТРУКЦИИ
    ============================================================ */
 function openModal(id){
   const s = getSetById(id);
   if(!s) return;
   document.getElementById('modalTitle').textContent = s.name;
   document.getElementById('modalSub').textContent = `${s.parts} деталей · Возраст ${s.age} · ${CATEGORY_NAMES[s.category] || s.category}`;
-  document.getElementById('modalPrice').textContent = '💰 Цена инструкции: ' + formatPrice(s.price || calculatePrice(s.parts, s.category));
-
+  const info = getPriceInfo(s.parts, s.category, s.price);
+  document.getElementById('modalPrice').innerHTML = '💰 Цена инструкции: ' + priceHtml(info);
   const btn3d = document.getElementById('modal3dBtn');
   if(s.modelUrl){
     btn3d.style.display = 'block';
     btn3d.onclick = () => open3DViewer(s.id);
-  } else {
-    btn3d.style.display = 'none';
-  }
-
+  } else { btn3d.style.display = 'none'; }
   document.getElementById('modalReqBtn').onclick = () => openBuyModal(s);
   document.getElementById('modalOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -447,14 +766,13 @@ document.getElementById('modalOverlay').addEventListener('click', e => {
 document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
 
 /* ============================================================
-   ФОРМА ЗАЯВКИ НА САЙТЕ (сохраняется в Firebase)
+   ЗАЯВКА
    ============================================================ */
 function openBuyModal(set){
   if(!set) return;
   const old = document.getElementById('buyModal');
   if(old) old.remove();
-
-  const price = formatPrice(set.price || calculatePrice(set.parts, set.category));
+  const info = getPriceInfo(set.parts, set.category, set.price);
   const modal = document.createElement('div');
   modal.id = 'buyModal';
   modal.style.cssText = `position:fixed;inset:0;z-index:400;background:rgba(15,18,30,.85);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto;`;
@@ -466,14 +784,13 @@ function openBuyModal(set){
       </div>
       <p style="color:#6b7280;font-size:.9rem;margin-bottom:14px;">
         Набор: <b>${set.emoji} ${set.name}</b><br>
-        Цена: <b style="color:#1a7f37;">${price}</b>
+        Цена: <b style="color:#1a7f37;">${priceHtml(info)}</b>
       </p>
       <div style="display:flex;flex-direction:column;gap:10px;">
         <input id="buyContact" placeholder="Ваше имя или @ник в Telegram" style="padding:12px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
         <textarea id="buyComment" placeholder="Комментарий (необязательно)" rows="3" style="padding:12px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;font-family:inherit;"></textarea>
         <button id="buySubmit" style="background:#1a7f37;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800;cursor:pointer;font-size:.95rem;">📨 Отправить заявку</button>
-        <a href="https://t.me/${OWNER_TELEGRAM}" target="_blank" style="display:block;text-align:center;background:#0088cc;color:#fff;padding:13px;border-radius:10px;font-weight:800;text-decoration:none;font-size:.95rem;">💬 Написать напрямую в Telegram</a>
-        <p style="color:#6b7280;font-size:.8rem;text-align:center;margin:0;">После отправки заявка сохранится на сайте, а я свяжусь с вами.</p>
+        <a href="https://telegram.me/${OWNER_TELEGRAM}" target="_blank" style="display:block;text-align:center;background:#0088cc;color:#fff;padding:13px;border-radius:10px;font-weight:800;text-decoration:none;font-size:.95rem;">💬 Написать напрямую в Telegram</a>
       </div>
     </div>
   `;
@@ -483,21 +800,19 @@ function openBuyModal(set){
     const contact = document.getElementById('buyContact').value.trim();
     const comment = document.getElementById('buyComment').value.trim();
     if(!contact){ alert('Укажите имя или ник в Telegram'); return; }
-
     const data = {
       setId: set.id,
       setName: `${set.emoji} ${set.name}`,
-      price: set.price || calculatePrice(set.parts, set.category),
-      contact,
-      comment,
+      price: info.final,
+      contact, comment,
       time: new Date().toLocaleString('ru-RU')
     };
-
     const btn = document.getElementById('buySubmit');
     btn.disabled = true; btn.textContent = 'Отправляю...';
     try{
       if(firebaseReady){
         await db.collection('requests').add({...data, createdAt: firebase.firestore.FieldValue.serverTimestamp()});
+        await incrementPurchases();
       } else {
         const l = JSON.parse(localStorage.getItem('lego_requests') || '[]');
         l.push({...data, id: 'local_' + Date.now()});
@@ -519,13 +834,10 @@ let threeScene, threeCamera, threeRenderer, threeModel;
 
 function open3DViewer(setId){
   const set = getSetById(setId);
-  if(!set) return;
-  if(!set.modelUrl){ alert('3D-модель ещё не загружена.'); return; }
+  if(!set || !set.modelUrl){ alert('3D-модель ещё не загружена.'); return; }
   if(!window.THREE || !THREE.GLTFLoader){ alert('3D загружается, попробуйте через секунду'); return; }
-
   const old = document.getElementById('viewer3d');
   if(old) old.remove();
-
   const modal = document.createElement('div');
   modal.id = 'viewer3d';
   modal.style.cssText = `position:fixed;inset:0;z-index:500;background:rgba(15,18,30,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;`;
@@ -542,11 +854,9 @@ function open3DViewer(setId){
   `;
   document.body.appendChild(modal);
   document.body.style.overflow = 'hidden';
-
   const container = document.getElementById('canvas3d');
   const width = container.clientWidth;
   const height = container.clientHeight;
-
   threeScene = new THREE.Scene();
   threeScene.background = new THREE.Color(0x1a1a2e);
   threeCamera = new THREE.PerspectiveCamera(45, width/height, 0.1, 1000);
@@ -555,57 +865,43 @@ function open3DViewer(setId){
   threeRenderer.setSize(width, height);
   threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   container.appendChild(threeRenderer.domElement);
-
   threeScene.add(new THREE.AmbientLight(0xffffff, 0.7));
   const dir = new THREE.DirectionalLight(0xffffff, 1);
-  dir.position.set(5, 10, 7);
-  threeScene.add(dir);
+  dir.position.set(5, 10, 7); threeScene.add(dir);
   const fill = new THREE.DirectionalLight(0xffcf00, 0.4);
-  fill.position.set(-5, 3, -5);
-  threeScene.add(fill);
-
+  fill.position.set(-5, 3, -5); threeScene.add(fill);
   const controls = new THREE.OrbitControls(threeCamera, threeRenderer.domElement);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.08;
-  controls.autoRotate = true;
-  controls.autoRotateSpeed = 1.5;
-  controls.minDistance = 1;
-  controls.maxDistance = 20;
-
+  controls.enableDamping = true; controls.dampingFactor = 0.08;
+  controls.autoRotate = true; controls.autoRotateSpeed = 1.5;
+  controls.minDistance = 1; controls.maxDistance = 20;
   const loader = new THREE.GLTFLoader();
-  loader.load(
-    set.modelUrl,
-    (gltf) => {
-      if(threeModel) threeScene.remove(threeModel);
-      threeModel = gltf.scene;
-      threeModel.traverse(obj => { if(obj.isMesh) obj.castShadow = true; });
-      const box = new THREE.Box3().setFromObject(threeModel);
-      const size = box.getSize(new THREE.Vector3());
-      const center = box.getCenter(new THREE.Vector3());
-      threeModel.position.sub(center);
-      const maxDim = Math.max(size.x, size.y, size.z);
-      threeModel.scale.setScalar(4 / maxDim);
-      threeScene.add(threeModel);
-      const nb = new THREE.Box3().setFromObject(threeModel);
-      const ns = nb.getSize(new THREE.Vector3());
-      const nc = nb.getCenter(new THREE.Vector3());
-      const dist = Math.max(ns.x, ns.y, ns.z) * 1.8;
-      threeCamera.position.set(dist, dist * 0.8, dist);
-      controls.target.copy(nc);
-      controls.update();
-      document.getElementById('loading3d').style.display = 'none';
-    },
-    (progress) => {
-      const pct = Math.round((progress.loaded / progress.total) * 100);
-      const el = document.getElementById('loading3d');
-      if(el) el.textContent = `⏳ Загружаю модель... ${pct}%`;
-    },
-    (error) => {
-      document.getElementById('loading3d').textContent = '❌ Не удалось загрузить модель';
-      document.getElementById('loading3d').style.color = '#ff6b6b';
-    }
-  );
-
+  loader.load(set.modelUrl, (gltf) => {
+    if(threeModel) threeScene.remove(threeModel);
+    threeModel = gltf.scene;
+    threeModel.traverse(obj => { if(obj.isMesh) obj.castShadow = true; });
+    const box = new THREE.Box3().setFromObject(threeModel);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    threeModel.position.sub(center);
+    const maxDim = Math.max(size.x, size.y, size.z);
+    threeModel.scale.setScalar(4 / maxDim);
+    threeScene.add(threeModel);
+    const nb = new THREE.Box3().setFromObject(threeModel);
+    const ns = nb.getSize(new THREE.Vector3());
+    const nc = nb.getCenter(new THREE.Vector3());
+    const dist = Math.max(ns.x, ns.y, ns.z) * 1.8;
+    threeCamera.position.set(dist, dist * 0.8, dist);
+    controls.target.copy(nc);
+    controls.update();
+    document.getElementById('loading3d').style.display = 'none';
+  }, (progress) => {
+    const pct = Math.round((progress.loaded / progress.total) * 100);
+    const el = document.getElementById('loading3d');
+    if(el) el.textContent = `⏳ Загружаю модель... ${pct}%`;
+  }, () => {
+    document.getElementById('loading3d').textContent = '❌ Не удалось загрузить модель';
+    document.getElementById('loading3d').style.color = '#ff6b6b';
+  });
   function animate(){
     requestAnimationFrame(animate);
     controls.update();
@@ -628,7 +924,130 @@ function close3DViewer(){
 }
 
 /* ============================================================
-   АДМИНКА (только ?admin=1)
+   МУЗЫКА
+   ============================================================ */
+let musicStarted = false;
+function initMusic(){
+  if(new Date() >= SHUTDOWN_DATE) return;
+  const audio = document.getElementById('bgMusic');
+  const btn = document.getElementById('musicBtn');
+  audio.src = SETTINGS.musicUrl || DEFAULT_MUSIC_URL;
+  audio.volume = 0.35;
+  btn.style.display = 'block';
+
+  const wasOn = localStorage.getItem('musicOn') === '1';
+  if(wasOn) tryPlay();
+
+  const onFirstClick = () => {
+    if(localStorage.getItem('musicOn') === '1' && !musicStarted) tryPlay();
+  };
+  document.addEventListener('click', onFirstClick);
+
+  audio.addEventListener('error', () => { console.warn('Музыка не найдена:', audio.src); });
+}
+function tryPlay(){
+  const audio = document.getElementById('bgMusic');
+  const btn = document.getElementById('musicBtn');
+  if(new Date() >= SHUTDOWN_DATE) return;
+  audio.play().then(() => {
+    musicStarted = true;
+    btn.classList.add('playing');
+    btn.textContent = '🔊 Музыка вкл';
+    localStorage.setItem('musicOn','1');
+  }).catch(() => {});
+}
+function toggleMusic(){
+  const audio = document.getElementById('bgMusic');
+  const btn = document.getElementById('musicBtn');
+  if(new Date() >= SHUTDOWN_DATE) return;
+  if(musicStarted && !audio.paused){
+    audio.pause();
+    musicStarted = false;
+    btn.classList.remove('playing');
+    btn.textContent = '🎵 Музыка выкл';
+    localStorage.setItem('musicOn','0');
+  } else tryPlay();
+}
+
+/* ============================================================
+   ФЕЙЕРВЕРКИ
+   ============================================================ */
+let fwCanvas, fwCtx, fwParticles = [], fwRunning = false, fwEndTime = 0;
+
+function initFireworks(){
+  fwCanvas = document.getElementById('fireworksCanvas');
+  fwCtx = fwCanvas.getContext('2d');
+  function resize(){ fwCanvas.width = window.innerWidth; fwCanvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+}
+function startFireworks(seconds){
+  if(new Date() >= SHUTDOWN_DATE) return;
+  fwCanvas.style.display = 'block';
+  fwRunning = true;
+  fwEndTime = Date.now() + seconds * 1000;
+  spawnFirework();
+  const interval = setInterval(() => {
+    if(Date.now() > fwEndTime){
+      clearInterval(interval);
+      return;
+    }
+    spawnFirework();
+  }, 500);
+  animateFireworks();
+}
+function spawnFirework(){
+  const x = Math.random() * fwCanvas.width;
+  const y = Math.random() * fwCanvas.height * 0.6 + 50;
+  const colors = ['#ff3b3b','#ffcf00','#22c55e','#3b82f6','#e3000b','#f97316','#a855f7'];
+  const color = colors[Math.floor(Math.random() * colors.length)];
+  const count = 60 + Math.floor(Math.random() * 40);
+  for(let i=0;i<count;i++){
+    const angle = (Math.PI * 2 * i) / count;
+    const speed = 2 + Math.random() * 4;
+    fwParticles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 60 + Math.random() * 30,
+      color,
+      size: 2 + Math.random() * 2
+    });
+  }
+}
+function animateFireworks(){
+  if(!fwRunning && fwParticles.length === 0) return;
+  fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+  for(let i=fwParticles.length-1;i>=0;i--){
+    const p = fwParticles[i];
+    p.x += p.vx; p.y += p.vy;
+    p.vy += 0.08;
+    p.vx *= 0.98; p.vy *= 0.98;
+    p.life--;
+    if(p.life <= 0){ fwParticles.splice(i,1); continue; }
+    fwCtx.globalAlpha = Math.max(0, p.life / 60);
+    fwCtx.fillStyle = p.color;
+    fwCtx.beginPath();
+    fwCtx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+    fwCtx.fill();
+  }
+  fwCtx.globalAlpha = 1;
+  if(fwParticles.length > 0) requestAnimationFrame(animateFireworks);
+  else { fwRunning = false; fwCanvas.style.display = 'none'; }
+}
+let nyFireworksLaunched = false;
+function checkNewYear(){
+  const now = new Date();
+  if(now.getMonth() === 0 && now.getDate() === 1 && now.getHours() === 0){
+    if(!nyFireworksLaunched){
+      nyFireworksLaunched = true;
+      startFireworks(120);
+    }
+  }
+}
+
+/* ============================================================
+   АДМИНКА
    ============================================================ */
 function injectAdminUI(){
   const params = new URLSearchParams(window.location.search);
@@ -659,6 +1078,7 @@ function openAdminPanel(){
       </div>
       <div style="display:flex;gap:8px;margin-bottom:20px;border-bottom:2px solid #eef0f5;padding-bottom:8px;flex-wrap:wrap;">
         <button class="adm-tab" id="tabInstr" style="background:#1a7f37;color:#fff;">📦 Инструкции</button>
+        <button class="adm-tab" id="tabReviews">⭐ Отзывы</button>
         <button class="adm-tab" id="tabSettings">⚙️ Настройки</button>
         <button class="adm-tab" id="tabCategories">📂 Категории</button>
         <button class="adm-tab" id="tabRequests">📩 Заявки</button>
@@ -668,6 +1088,7 @@ function openAdminPanel(){
   `;
   document.body.appendChild(panel);
   document.getElementById('tabInstr').onclick = () => showAdminTab('instr');
+  document.getElementById('tabReviews').onclick = () => showAdminTab('reviews');
   document.getElementById('tabSettings').onclick = () => showAdminTab('settings');
   document.getElementById('tabCategories').onclick = () => showAdminTab('categories');
   document.getElementById('tabRequests').onclick = () => showAdminTab('requests');
@@ -676,14 +1097,12 @@ function openAdminPanel(){
 
 function showAdminTab(tab){
   document.querySelectorAll('.adm-tab').forEach(b => { b.style.background='#f4f5f7'; b.style.color='#1f2937'; });
-  const active = document.getElementById(
-    tab === 'instr' ? 'tabInstr' :
-    tab === 'settings' ? 'tabSettings' :
-    tab === 'categories' ? 'tabCategories' : 'tabRequests'
-  );
+  const map = {instr:'tabInstr', reviews:'tabReviews', settings:'tabSettings', categories:'tabCategories', requests:'tabRequests'};
+  const active = document.getElementById(map[tab]);
   active.style.background = '#1a7f37'; active.style.color = '#fff';
   const content = document.getElementById('adminContent');
   if(tab === 'instr') renderInstrTab(content);
+  else if(tab === 'reviews') renderReviewsTab(content);
   else if(tab === 'settings') renderSettingsTab(content);
   else if(tab === 'categories') renderCategoriesTab(content);
   else renderRequestsTab(content);
@@ -710,17 +1129,18 @@ function renderInstrTab(content){
       </div>
       <button id="admSave" style="background:#1a7f37;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800;cursor:pointer;">💾 Сохранить инструкцию</button>
     </div>
-    <h3 style="margin:24px 0 10px;font-size:1rem;">Твои добавленные (можно удалять)</h3>
+    <h3 style="margin:24px 0 10px;font-size:1rem;">Твои добавленные</h3>
     <div id="admList"></div>
   `;
-
   const partsInput = document.getElementById('admParts');
   const catSelect = document.getElementById('admCategory');
   const preview = document.getElementById('admPricePreview');
   function updatePricePreview(){
     const parts = parseInt(partsInput.value) || 0;
-    if(parts > 0) preview.textContent = '💰 Цена: ' + formatPrice(calculatePrice(parts, catSelect.value));
-    else preview.textContent = '💰 Цена: — ₽';
+    if(parts > 0){
+      const info = getPriceInfo(parts, catSelect.value);
+      preview.innerHTML = '💰 Цена: ' + priceHtml(info) + (info.discount > 0 ? ` <span style="color:#e3000b">(-${info.discount}%)</span>` : '');
+    } else preview.textContent = '💰 Цена: — ₽';
   }
   partsInput.addEventListener('input', updatePricePreview);
   catSelect.addEventListener('change', updatePricePreview);
@@ -730,24 +1150,17 @@ function renderInstrTab(content){
     const file = e.target.files[0];
     if(!file) return;
     const prev = document.getElementById('admModelPreview');
-    if(file.size > 20 * 1024 * 1024){
-      prev.textContent = '❌ Файл больше 20 МБ'; prev.style.color = '#e3000b'; return;
-    }
+    if(file.size > 20 * 1024 * 1024){ prev.textContent = '❌ Файл больше 20 МБ'; prev.style.color = '#e3000b'; return; }
     prev.textContent = '⏳ Загружаю модель...'; prev.style.color = '#6b7280';
     try{
       uploadedModelUrl = await uploadModelFile(file);
       prev.textContent = '✅ Модель готова: ' + file.name; prev.style.color = '#1a7f37';
-    }catch(err){
-      prev.textContent = '❌ Ошибка: ' + err.message; prev.style.color = '#e3000b';
-    }
+    }catch(err){ prev.textContent = '❌ Ошибка: ' + err.message; prev.style.color = '#e3000b'; }
   });
 
   function refreshList(){
     const list = document.getElementById('admList');
-    if(customSets.length === 0){
-      list.innerHTML = '<p style="color:#6b7280;font-size:.9rem;">Пока ничего не добавлено.</p>';
-      return;
-    }
+    if(customSets.length === 0){ list.innerHTML = '<p style="color:#6b7280;font-size:.9rem;">Пока ничего не добавлено.</p>'; return; }
     list.innerHTML = customSets.map(s => `
       <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#f4f5f7;border-radius:8px;margin-bottom:8px;gap:10px;">
         <span style="flex:1;">${s.emoji} ${s.name} — <b>${formatPrice(s.price || calculatePrice(s.parts, s.category))}</b></span>
@@ -779,8 +1192,8 @@ function renderInstrTab(content){
       await addToFirebase(newSet);
       customSets = await loadFromFirebase();
       document.getElementById('adminPanel').remove();
-      renderAll();
-      alert('✅ Инструкция сохранена! Цена: ' + formatPrice(price));
+      render();
+      alert('✅ Инструкция сохранена!');
     }catch(e){ alert('Ошибка сохранения: ' + e.message); }
   };
 }
@@ -792,38 +1205,57 @@ async function removeCustomSet(id){
     customSets = await loadFromFirebase();
     document.getElementById('adminPanel').remove();
     openAdminPanel();
-    renderAll();
+    render();
   }catch(e){ alert('Ошибка удаления: ' + e.message); }
 }
 
+async function renderReviewsTab(content){
+  const reviews = await loadReviews();
+  content.innerHTML = `<h3 style="margin-bottom:10px;font-size:1rem;">⭐ Отзывы (${reviews.length})</h3><div id="revAdminList">${reviews.length === 0 ? '<p style="color:#6b7280;font-size:.9rem;">Отзывов пока нет.</p>' : ''}</div>`;
+  const list = document.getElementById('revAdminList');
+  if(reviews.length === 0) return;
+  list.innerHTML = reviews.map(r => `
+    <div style="padding:12px 14px;background:#f4f5f7;border-radius:8px;margin-bottom:8px;">
+      <div style="font-weight:800;">${escapeHtml(r.name || 'Гость')} · ${'★'.repeat(r.rating||5)}</div>
+      <div style="font-size:.9rem;margin:4px 0;">${escapeHtml(r.text || '')}</div>
+      ${r.photoUrl ? `<img src="${r.photoUrl}" style="max-width:120px;border-radius:6px;margin-top:6px;">` : ''}
+      <div style="font-size:.75rem;color:#9aa3b8;margin-top:4px;">${r.time || ''}</div>
+      <button onclick="deleteReview('${r.id}')" style="background:#e3000b;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.8rem;font-weight:700;margin-top:8px;">🗑 Удалить</button>
+    </div>
+  `).join('');
+}
+
+async function deleteReview(id){
+  if(!confirm('Удалить отзыв?')) return;
+  try{
+    await deleteReviewFromFirebase(id);
+    customReviews = await loadReviews();
+    document.getElementById('adminPanel').remove();
+    openAdminPanel();
+    showAdminTab('reviews');
+  }catch(e){ alert('Ошибка: ' + e.message); }
+}
+
 async function renderSettingsTab(content){
-  let settings = {
-    siteTitle: "Инструкции для моделей",
-    heroTitle: "Собери свою <span>модель</span>",
-    heroText: "Пошаговые инструкции: машины, мотоциклы, велосипеды, вертолёты и механизмы. Вращай 3D-модели, заказывай файлы.",
-    primaryColor: "#1a7f37",
-    accentColor: "#FFCF00"
-  };
-  if(firebaseReady){
-    try{
-      const doc = await db.collection('settings').doc('main').get();
-      if(doc.exists) settings = {...settings, ...doc.data()};
-    }catch(e){}
-  }
   content.innerHTML = `
     <h3 style="margin-bottom:10px;font-size:1rem;">⚙️ Настройки сайта</h3>
     <div style="display:flex;flex-direction:column;gap:12px;">
-      <label style="font-weight:700;font-size:.9rem;">Название сайта (в шапке)</label>
-      <input id="setSiteTitle" value="${settings.siteTitle.replace(/"/g,'&quot;')}" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
-      <label style="font-weight:700;font-size:.9rem;">Заголовок на главной (можно HTML: &lt;span&gt;модель&lt;/span&gt;)</label>
-      <input id="setHeroTitle" value="${settings.heroTitle.replace(/"/g,'&quot;')}" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
+      <label style="font-weight:700;font-size:.9rem;">Название сайта</label>
+      <input id="setSiteTitle" value="${(SETTINGS.siteTitle||'').replace(/"/g,'&quot;')}" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
+      <label style="font-weight:700;font-size:.9rem;">Заголовок на главной (можно HTML)</label>
+      <input id="setHeroTitle" value="${(SETTINGS.heroTitle||'').replace(/"/g,'&quot;')}" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
       <label style="font-weight:700;font-size:.9rem;">Подзаголовок на главной</label>
-      <textarea id="setHeroText" rows="3" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;font-family:inherit;">${settings.heroText}</textarea>
-      <label style="font-weight:700;font-size:.9rem;">Основной цвет (кнопки, фильтры)</label>
-      <input id="setPrimaryColor" type="color" value="${settings.primaryColor}" style="width:100%;height:44px;border:1px solid #ddd;border-radius:8px;">
-      <label style="font-weight:700;font-size:.9rem;">Акцентный цвет (цена, кнопки)</label>
-      <input id="setAccentColor" type="color" value="${settings.accentColor}" style="width:100%;height:44px;border:1px solid #ddd;border-radius:8px;">
+      <textarea id="setHeroText" rows="3" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;font-family:inherit;">${SETTINGS.heroText||''}</textarea>
+      <label style="font-weight:700;font-size:.9rem;">Основной цвет</label>
+      <input id="setPrimaryColor" type="color" value="${SETTINGS.primaryColor||'#1a7f37'}" style="width:100%;height:44px;border:1px solid #ddd;border-radius:8px;">
+      <label style="font-weight:700;font-size:.9rem;">Акцентный цвет</label>
+      <input id="setAccentColor" type="color" value="${SETTINGS.accentColor||'#FFCF00'}" style="width:100%;height:44px;border:1px solid #ddd;border-radius:8px;">
+      <label style="font-weight:700;font-size:.9rem;">🎁 Новогодняя скидка, % (до 20.01.2027)</label>
+      <input id="setDiscount" type="number" min="0" max="90" value="${SETTINGS.discount||0}" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
+      <label style="font-weight:700;font-size:.9rem;">🎵 URL музыки (например music.mp3)</label>
+      <input id="setMusicUrl" value="${(SETTINGS.musicUrl||'').replace(/"/g,'&quot;')}" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
       <button id="setSave" style="background:#1a7f37;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800;cursor:pointer;">💾 Сохранить настройки</button>
+      <button id="testFireworks" style="background:#e3000b;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800;cursor:pointer;">🎆 Проверить фейерверк</button>
     </div>
   `;
   document.getElementById('setSave').onclick = async () => {
@@ -832,15 +1264,21 @@ async function renderSettingsTab(content){
       heroTitle: document.getElementById('setHeroTitle').value.trim(),
       heroText: document.getElementById('setHeroText').value.trim(),
       primaryColor: document.getElementById('setPrimaryColor').value,
-      accentColor: document.getElementById('setAccentColor').value
+      accentColor: document.getElementById('setAccentColor').value,
+      discount: parseInt(document.getElementById('setDiscount').value) || 0,
+      musicUrl: document.getElementById('setMusicUrl').value.trim()
     };
     try{
-      if(firebaseReady){
-        await db.collection('settings').doc('main').set(newSettings);
-      }
-      applySettings(newSettings);
-      alert('✅ Настройки сохранены! Обновите страницу для проверки.');
+      if(firebaseReady) await db.collection('settings').doc('main').set(newSettings);
+      SETTINGS = {...SETTINGS, ...newSettings};
+      applySettings(SETTINGS);
+      render();
+      alert('✅ Настройки сохранены!');
     }catch(e){ alert('Ошибка: ' + e.message); }
+  };
+  document.getElementById('testFireworks').onclick = () => {
+    startFireworks(10);
+    alert('🎆 Фейерверк запущен (10 секунд)');
   };
 }
 
@@ -874,29 +1312,24 @@ function renderCategoriesTab(content){
     const id = 'cat_' + Date.now();
     const newCat = {id, name, emoji, multiplier, order: categories.length + 1};
     try{
-      if(firebaseReady){
-        await db.collection('categories').doc(id).set(newCat);
-      }
+      if(firebaseReady) await db.collection('categories').doc(id).set(newCat);
       categories.push(newCat);
       CATEGORY_NAMES[id] = name;
       CATEGORY_MULTIPLIER[id] = multiplier;
       refreshCatList();
-      renderFilters();
+      render();
       alert('✅ Категория добавлена!');
     }catch(e){ alert('Ошибка: ' + e.message); }
   };
 }
-
 async function deleteCategory(id){
-  if(!confirm('Удалить категорию? Инструкции в ней останутся, но пропадут из фильтра.')) return;
+  if(!confirm('Удалить категорию?')) return;
   try{
-    if(firebaseReady){
-      await db.collection('categories').doc(id).delete();
-    }
+    if(firebaseReady) await db.collection('categories').doc(id).delete();
     categories = categories.filter(c => c.id !== id);
     document.getElementById('adminPanel').remove();
     openAdminPanel();
-    renderFilters();
+    render();
   }catch(e){ alert('Ошибка: ' + e.message); }
 }
 
@@ -907,14 +1340,12 @@ async function renderRequestsTab(content){
     try{
       const snap = await db.collection('requests').orderBy('createdAt','desc').limit(100).get();
       list = snap.docs.map(d => ({id:d.id, ...d.data()}));
-    }catch(e){ console.warn(e); }
+    }catch(e){}
   } else {
     list = JSON.parse(localStorage.getItem('lego_requests') || '[]');
   }
-
   const el = document.getElementById('reqList');
   if(!list.length){ el.innerHTML = '<p style="color:#6b7280;font-size:.9rem;">Заявок пока нет.</p>'; return; }
-
   el.innerHTML = list.map(r => `
     <div style="padding:12px 14px;background:#f4f5f7;border-radius:8px;margin-bottom:8px;">
       <div style="font-weight:800;">${r.setName || 'Набор'} — ${formatPrice(r.price || 0)}</div>
@@ -922,13 +1353,12 @@ async function renderRequestsTab(content){
       <div style="font-size:.85rem;color:#6b7280;">💬 ${r.comment || 'без комментария'}</div>
       <div style="font-size:.75rem;color:#9aa3b8;margin-top:4px;">🕐 ${r.time || ''}</div>
       <div style="margin-top:8px;display:flex;gap:8px;">
-        ${r.contact && r.contact.startsWith('@') ? `<a href="https://t.me/${r.contact.replace('@','')}" target="_blank" style="background:#0088cc;color:#fff;padding:6px 12px;border-radius:6px;text-decoration:none;font-size:.8rem;font-weight:700;">💬 Написать в Telegram</a>` : ''}
+        ${r.contact && r.contact.startsWith('@') ? `<a href="https://telegram.me/${r.contact.replace('@','')}" target="_blank" style="background:#0088cc;color:#fff;padding:6px 12px;border-radius:6px;text-decoration:none;font-size:.8rem;font-weight:700;">💬 Написать в Telegram</a>` : ''}
         <button onclick="deleteRequest('${r.id}')" style="background:#e3000b;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.8rem;font-weight:700;">🗑 Удалить</button>
       </div>
     </div>
   `).join('');
 }
-
 async function deleteRequest(id){
   if(!confirm('Удалить заявку?')) return;
   try{
@@ -951,12 +1381,26 @@ async function deleteRequest(id){
   createGarland();
   updateCountdown();
   setInterval(updateCountdown, 1000);
+  initFireworks();
+  checkNewYear();
+  setInterval(checkNewYear, 30000);
+
   if(checkShutdown()) return;
+
   await loadCategories();
   await loadSettings();
   customSets = await loadFromFirebase();
-  renderAll();
+  customReviews = await loadReviews();
+  await loadStats();
+
+  const catParam = getParam('cat');
+  if(catParam){
+    if(catParam === 'all') currentCategory = 'all';
+    else if(categories.some(c => c.id === catParam)) currentCategory = catParam;
+  }
+  render();
   injectAdminUI();
+  initMusic();
 })();
 </script>
 
