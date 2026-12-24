@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta name="yandex-verification" content="938d81363f0e8ceb" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Инструкции LEGO — Barakhvan</title>
-<meta name="description" content="Пошаговые инструкции LEGO: машины, мотоциклы, велосипеды, вертолёты и механизмы. 3D-просмотр и файлы инструкций.">
+<meta name="description" content="Пошаговые инструкции LEGO: машины, мотоциклы, велосипеды, вертолёты и механизмы.">
 <style>
   :root{--yellow:#FFCF00;--red:#E3000B;--blue:#0055BF;--dark:#1a1a2e;--gray:#6b7280;--green:#1a7f37}
   *{margin:0;padding:0;box-sizing:border-box}
@@ -57,10 +56,12 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px}
   .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.07);transition:.3s;display:flex;flex-direction:column;position:relative}
   .card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(0,0,0,.14)}
-  .card-img{height:170px;display:flex;align-items:center;justify-content:center;font-size:3.4rem;position:relative;cursor:pointer;background-size:cover;background-position:center}
-  .card-img .badge{position:absolute;top:12px;left:12px;background:#fff;border-radius:8px;padding:3px 10px;font-size:.75rem;font-weight:800;color:#374151}
-  .card-img .ny-flag{position:absolute;top:12px;right:12px;background:var(--red);color:#fff;border-radius:8px;padding:3px 9px;font-size:.7rem;font-weight:800}
-  .card-img .price-tag{position:absolute;bottom:12px;right:12px;background:#fff;color:#1a7f37;border-radius:8px;padding:4px 12px;font-size:.95rem;font-weight:900}
+  .card-img{height:190px;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;background:#f8f9fb;overflow:hidden}
+  .card-img img{width:100%;height:100%;object-fit:contain;display:block;padding:8px}
+  .card-img .no-photo{color:#9aa3b8;font-size:.85rem;text-align:center;padding:14px;line-height:1.4}
+  .card-img .badge{position:absolute;top:12px;left:12px;background:#fff;border-radius:8px;padding:3px 10px;font-size:.75rem;font-weight:800;color:#374151;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+  .card-img .ny-flag{position:absolute;top:12px;right:12px;background:var(--red);color:#fff;border-radius:8px;padding:3px 9px;font-size:.7rem;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  .card-img .price-tag{position:absolute;bottom:12px;right:12px;background:#fff;color:#1a7f37;border-radius:8px;padding:4px 12px;font-size:.95rem;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,.15)}
   .card-img .discount-badge{position:absolute;bottom:12px;left:12px;background:#e3000b;color:#fff;border-radius:8px;padding:3px 9px;font-size:.72rem;font-weight:800;box-shadow:0 2px 8px rgba(227,0,11,.4)}
   .old-price{text-decoration:line-through;color:#9aa3b8;font-size:.8em;font-weight:600;margin-right:5px}
   .card-body{padding:18px 20px 22px;flex:1;display:flex;flex-direction:column}
@@ -99,6 +100,11 @@
   .music-btn{position:fixed;bottom:20px;left:20px;z-index:200;background:#1a1a2e;color:#fff;border:none;padding:12px 18px;border-radius:999px;font-weight:800;cursor:pointer;font-size:.9rem;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:.2s}
   .music-btn.playing{background:#1a7f37}
   #fireworksCanvas{position:fixed;inset:0;z-index:998;pointer-events:none;display:none}
+  .photo-row{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#f8f9fb;border-radius:8px;margin-bottom:8px;border:1px solid #eef0f5}
+  .photo-row img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:6px;border:1px solid #e5e7eb;flex-shrink:0}
+  .photo-row .photo-info{flex:1;min-width:0}
+  .photo-row .photo-name{font-weight:700;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .photo-row .photo-cat{font-size:.75rem;color:#6b7280}
   @media(max-width:640px){
     .hero{padding-top:20px}
     .search-box{flex-direction:column}
@@ -124,13 +130,13 @@
 
 <header>
   <nav class="nav">
-    <div class="logo" onclick="goHome()"><div class="brick"></div><span id="siteTitle">Инструкции для моделей</span></div>
+    <div class="logo" onclick="goHome()"><div class="brick"></div><span id="siteTitle">Инструкции LEGO — Barakhvan</span></div>
   </nav>
   <div class="hero">
     <div class="tree">🎄</div>
     <div style="display:inline-block;background:#E3000B;color:#fff;font-weight:800;font-size:.85rem;padding:6px 18px;border-radius:999px;margin-bottom:18px">🎅 Новогодний выпуск 2027 · СКИДКИ до 20 января</div>
-    <h1 id="heroTitle">Собери свою <span>модель</span></h1>
-    <p id="heroText">Пошаговые инструкции: машины, мотоциклы, велосипеды, вертолёты и механизмы. Вращай 3D-модели, заказывай файлы.</p>
+    <h1 id="heroTitle">Собери свою <span>LEGO-модель</span></h1>
+    <p id="heroText">Пошаговые инструкции: машины, мотоциклы, велосипеды, вертолёты и механизмы.</p>
     <div class="search-box">
       <input type="text" id="searchInput" placeholder="Найти модель или механизм...">
       <button onclick="applySearch()">Найти</button>
@@ -157,11 +163,12 @@
       <button class="close-btn" onclick="closeModal()">✕</button>
     </div>
     <div class="modal-body">
+      <div id="modalCover" style="margin-bottom:16px;"></div>
       <div style="padding:18px;background:#fff8d6;border-left:4px solid #FFCF00;border-radius:10px;margin-bottom:16px;">
         <div style="font-weight:800;font-size:.95rem;margin-bottom:6px;">🔒 Инструкция платная</div>
-        <p style="font-size:.88rem;color:#5c4d00;margin:0;">Пошаговая инструкция со всеми деталями и схемами отправляется после заявки. Вы можете посмотреть 3D-модель прямо сейчас.</p>
+        <p style="font-size:.88rem;color:#5c4d00;margin:0;">Пошаговая инструкция со всеми деталями и схемами отправляется после заявки.</p>
       </div>
-      <button id="modal3dBtn" style="width:100%;background:#0055BF;color:#fff;border:none;padding:14px;border-radius:10px;font-weight:800;cursor:pointer;font-size:1rem;">🎮 Смотреть 3D-модель</button>
+      <button id="modal3dBtn" style="width:100%;background:#0055BF;color:#fff;border:none;padding:14px;border-radius:10px;font-weight:800;cursor:pointer;font-size:1rem;display:none;">🎮 Смотреть 3D-модель</button>
       <div class="modal-price" id="modalPrice"></div>
       <button id="modalReqBtn" style="width:100%;margin-top:10px;background:#1a7f37;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800;cursor:pointer">📩 Купить инструкцию</button>
     </div>
@@ -202,13 +209,10 @@ const firebaseConfig = {
   measurementId: "G-ZT4304ZGDP"
 };
 
-/* ============================================================
-   ГЛОБАЛЬНЫЕ НАСТРОЙКИ
-   ============================================================ */
 let SETTINGS = {
-  siteTitle: "Инструкции для моделей",
-  heroTitle: "Собери свою <span>модель</span>",
-  heroText: "Пошаговые инструкции: машины, мотоциклы, велосипеды, вертолёты и механизмы. Вращай 3D-модели, заказывай файлы.",
+  siteTitle: "Инструкции LEGO — Barakhvan",
+  heroTitle: "Собери свою <span>LEGO-модель</span>",
+  heroText: "Пошаговые инструкции: машины, мотоциклы, велосипеды, вертолёты и механизмы.",
   primaryColor: "#1a7f37",
   accentColor: "#FFCF00",
   discount: DEFAULT_DISCOUNT,
@@ -216,7 +220,7 @@ let SETTINGS = {
 };
 
 /* ============================================================
-   ЦЕНООБРАЗОВАНИЕ
+   ЦЕНА
    ============================================================ */
 const PRICE_PER_PART = 1.5;
 let CATEGORY_MULTIPLIER = {car:1.0,moto:1.05,bike:0.9,heli:1.3,mech:1.1,other:1.0};
@@ -322,14 +326,14 @@ const BASE_CATEGORIES = [
   {id:'mech', name:'Механизмы', emoji:'⚙️', multiplier:1.1, order:5}
 ];
 const BASE_SETS = [
-  {id:1,name:"Спортивный автомобиль",category:"car",parts:520,age:"9+",emoji:"🏎️",color:"linear-gradient(135deg,#dc2626,#f97316)",tags:["Машины","Гонки"],ny:true,steps:["Соберите шасси.","Установите колёса.","Смонтируйте спойлер.","Добавьте кабину.","Соберите моторный отсек."],note:"Для гонок используйте ровную поверхность."},
-  {id:2,name:"Спортивный мотоцикл",category:"moto",parts:380,age:"8+",emoji:"🏍️",color:"linear-gradient(135deg,#1e293b,#ef4444)",tags:["Мотоциклы"],ny:false,steps:["Соберите раму.","Установите переднее колесо.","Заднее колесо и цепь.","Смонтируйте двигатель.","Добавьте сиденье и руль."],note:"Проверьте вращение колёс."},
-  {id:3,name:"Горный велосипед",category:"bike",parts:280,age:"7+",emoji:"🚲",color:"linear-gradient(135deg,#16a34a,#84cc16)",tags:["Велосипеды"],ny:true,steps:["Соберите раму.","Установите вилку и колесо.","Заднее колесо и цепь.","Педали и седло.","Руль и тормоза."],note:"Цепь должна быть натянута."},
-  {id:4,name:"Вертолёт спасателей",category:"heli",parts:760,age:"10+",emoji:"🚁",color:"linear-gradient(135deg,#0ea5e9,#6366f1)",tags:["Вертолёты"],ny:false,steps:["Соберите корпус.","Кабина пилота.","Несущий винт.","Хвостовой винт.","Шасси."],note:"Винты можно вращать."},
-  {id:5,name:"Мотор Technic",category:"mech",parts:640,age:"12+",emoji:"⚙️",color:"linear-gradient(135deg,#64748b,#f59e0b)",tags:["Механизмы"],ny:false,steps:["Блок цилиндров.","Поршни.","Коленвал.","Шестерни.","Проверьте вращение."],note:"Шестерни без заеданий."},
-  {id:6,name:"Задний привод",category:"mech",parts:420,age:"10+",emoji:"🔧",color:"linear-gradient(135deg,#334155,#94a3b8)",tags:["Механизмы"],ny:false,steps:["Корпус редуктора.","Главная пара.","Полуоси.","Карданный вал.","Проверьте передачу."],note:"Плавность вращения."},
-  {id:7,name:"Передний привод",category:"mech",parts:460,age:"10+",emoji:"🔩",color:"linear-gradient(135deg,#475569,#0ea5e9)",tags:["Механизмы"],ny:false,steps:["Корпус редуктора.","Шестерни.","Приводные валы.","ШРУСы.","Проверьте передачу."],note:"ШРУСы свободно вращаются."},
-  {id:8,name:"Пожарная машина",category:"car",parts:680,age:"8+",emoji:"🚒",color:"linear-gradient(135deg,#ef4444,#fbbf24)",tags:["Машины"],ny:false,steps:["Шасси.","Кабина.","Лестница.","Мигалка.","Колёса."],note:"Лестница поднимается."}
+  {id:1,name:"Спортивный автомобиль",category:"car",parts:520,age:"9+",emoji:"🏎️",color:"linear-gradient(135deg,#dc2626,#f97316)",tags:["Машины","Гонки"],ny:true,steps:["Соберите шасси.","Установите колёса.","Смонтируйте спойлер.","Добавьте кабину.","Соберите моторный отсек."],note:"Для гонок используйте ровную поверхность.",image:null},
+  {id:2,name:"Спортивный мотоцикл",category:"moto",parts:380,age:"8+",emoji:"🏍️",color:"linear-gradient(135deg,#1e293b,#ef4444)",tags:["Мотоциклы"],ny:false,steps:["Соберите раму.","Установите переднее колесо.","Заднее колесо и цепь.","Смонтируйте двигатель.","Добавьте сиденье и руль."],note:"Проверьте вращение колёс.",image:null},
+  {id:3,name:"Горный велосипед",category:"bike",parts:280,age:"7+",emoji:"🚲",color:"linear-gradient(135deg,#16a34a,#84cc16)",tags:["Велосипеды"],ny:true,steps:["Соберите раму.","Установите вилку и колесо.","Заднее колесо и цепь.","Педали и седло.","Руль и тормоза."],note:"Цепь должна быть натянута.",image:null},
+  {id:4,name:"Вертолёт спасателей",category:"heli",parts:760,age:"10+",emoji:"🚁",color:"linear-gradient(135deg,#0ea5e9,#6366f1)",tags:["Вертолёты"],ny:false,steps:["Соберите корпус.","Кабина пилота.","Несущий винт.","Хвостовой винт.","Шасси."],note:"Винты можно вращать.",image:null},
+  {id:5,name:"Мотор Technic",category:"mech",parts:640,age:"12+",emoji:"⚙️",color:"linear-gradient(135deg,#64748b,#f59e0b)",tags:["Механизмы"],ny:false,steps:["Блок цилиндров.","Поршни.","Коленвал.","Шестерни.","Проверьте вращение."],note:"Шестерни без заеданий.",image:null},
+  {id:6,name:"Задний мост",category:"mech",parts:420,age:"10+",emoji:"🔧",color:"linear-gradient(135deg,#334155,#94a3b8)",tags:["Механизмы"],ny:false,steps:["Соберите корпус моста.","Установите главную пару шестерён.","Смонтируйте полуоси.","Добавьте карданный вал.","Проверьте передачу вращения."],note:"Плавность вращения.",image:null},
+  {id:7,name:"Передний мост",category:"mech",parts:460,age:"10+",emoji:"🔩",color:"linear-gradient(135deg,#475569,#0ea5e9)",tags:["Механизмы"],ny:false,steps:["Соберите корпус моста.","Установите шестерни.","Смонтируйте приводные валы.","Добавьте ШРУСы.","Проверьте передачу."],note:"ШРУСы свободно вращаются.",image:null},
+  {id:8,name:"Пожарная машина",category:"car",parts:680,age:"8+",emoji:"🚒",color:"linear-gradient(135deg,#ef4444,#fbbf24)",tags:["Машины"],ny:false,steps:["Шасси.","Кабина.","Лестница.","Мигалка.","Колёса."],note:"Лестница поднимается.",image:null}
 ];
 
 let categories = [];
@@ -339,12 +343,22 @@ let customReviews = [];
 /* ============================================================
    ЗАГРУЗКА ДАННЫХ
    ============================================================ */
+async function loadBaseImages(){
+  if(!firebaseReady) return;
+  try{
+    const snap = await db.collection('base_images').get();
+    snap.docs.forEach(doc => {
+      const base = BASE_SETS.find(s => String(s.id) === String(doc.id));
+      if(base && doc.data().image) base.image = doc.data().image;
+    });
+  }catch(e){ console.warn('base_images', e); }
+}
 async function loadCategories(){
   if(firebaseReady){
     try{
       const snap = await db.collection('categories').orderBy('order').get();
       categories = snap.docs.map(d => ({id:d.id, ...d.data()}));
-    }catch(e){ console.warn(e); }
+    }catch(e){}
   }
   if(categories.length === 0) categories = [...BASE_CATEGORIES];
   categories.forEach(c => {
@@ -358,7 +372,7 @@ async function loadSettings(){
     const doc = await db.collection('settings').doc('main').get();
     if(doc.exists) SETTINGS = {...SETTINGS, ...doc.data()};
     applySettings(SETTINGS);
-  }catch(e){ console.warn(e); }
+  }catch(e){}
 }
 function applySettings(s){
   if(s.siteTitle) document.getElementById('siteTitle').textContent = s.siteTitle;
@@ -382,15 +396,45 @@ async function deleteFromFirebase(id){
   if(!firebaseReady) return;
   await db.collection('instructions').doc(id).delete();
 }
-async function uploadModelFile(file){
+async function updateCustomImageInFirestore(id, image){
   if(!firebaseReady) throw new Error('Firebase не настроен');
-  const path = `models/${Date.now()}_${file.name}`;
-  const ref = storage.ref(path);
-  await ref.put(file);
-  return await ref.getDownloadURL();
+  await db.collection('instructions').doc(id).update({image: image || null});
+}
+async function saveBaseImageToFirestore(id, image){
+  if(!firebaseReady) throw new Error('Firebase не настроен');
+  await db.collection('base_images').doc(String(id)).set({image: image || null});
 }
 function getAllSets(){ return [...BASE_SETS, ...customSets]; }
 function getSetById(id){ return getAllSets().find(x => String(x.id) === String(id)); }
+function isCustomSet(id){ return customSets.some(x => String(x.id) === String(id)); }
+
+/* ============================================================
+   СЖАТИЕ ФОТО В BASE64
+   ============================================================ */
+function compressImage(file, maxSize = 700, quality = 0.78){
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        if(w > h && w > maxSize){ h = Math.round(h * maxSize / w); w = maxSize; }
+        else if(h >= w && h > maxSize){ w = Math.round(w * maxSize / h); h = maxSize; }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
 
 /* ============================================================
    СЧЁТЧИКИ
@@ -400,9 +444,7 @@ async function loadStats(){
   try{
     const ref = db.collection('stats').doc('main');
     const doc = await ref.get();
-    if(!doc.exists){
-      await ref.set({visits: 0, purchases: 0});
-    }
+    if(!doc.exists) await ref.set({visits: 0, purchases: 0});
     if(!sessionStorage.getItem('visited')){
       await ref.update({visits: firebase.firestore.FieldValue.increment(1)});
       sessionStorage.setItem('visited','1');
@@ -411,19 +453,17 @@ async function loadStats(){
     const d = updated.data();
     document.getElementById('statVisits').textContent = (d.visits || 0).toLocaleString('ru-RU');
     document.getElementById('statPurchases').textContent = (d.purchases || 0).toLocaleString('ru-RU');
-  }catch(e){ console.warn('stats error', e); }
+  }catch(e){ console.warn(e); }
 }
 async function incrementPurchases(){
   if(!firebaseReady) return;
   try{
-    await db.collection('stats').doc('main').set({
-      purchases: firebase.firestore.FieldValue.increment(1)
-    }, {merge: true});
+    await db.collection('stats').doc('main').set({purchases: firebase.firestore.FieldValue.increment(1)}, {merge: true});
     const updated = await db.collection('stats').doc('main').get();
     if(updated.exists){
       document.getElementById('statPurchases').textContent = (updated.data().purchases || 0).toLocaleString('ru-RU');
     }
-  }catch(e){ console.warn(e); }
+  }catch(e){}
 }
 
 /* ============================================================
@@ -436,13 +476,6 @@ async function loadReviews(){
     return snap.docs.map(d => ({ id: d.id, ...d.data() }));
   }catch(e){ return []; }
 }
-async function uploadReviewPhoto(file){
-  if(!firebaseReady) throw new Error('Firebase не настроен');
-  const path = `models/review_${Date.now()}_${file.name}`;
-  const ref = storage.ref(path);
-  await ref.put(file);
-  return await ref.getDownloadURL();
-}
 async function addReviewToFirebase(review){
   if(!firebaseReady) throw new Error('Firebase не настроен');
   await db.collection('reviews').add({...review, createdAt: firebase.firestore.FieldValue.serverTimestamp()});
@@ -451,15 +484,14 @@ async function deleteReviewFromFirebase(id){
   if(!firebaseReady) return;
   await db.collection('reviews').doc(id).delete();
 }
-
 function escapeHtml(s){
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-
 function renderReviewsSection(){
   const cards = customReviews.length === 0 ? '' : customReviews.map(r => {
     const stars = '★'.repeat(r.rating || 5) + '☆'.repeat(5 - (r.rating || 5));
-    const photo = r.photoUrl ? `<img class="review-photo" src="${r.photoUrl}" onclick="window.open('${r.photoUrl}','_blank')">` : '';
+    const photoSrc = r.photoData || r.photoUrl;
+    const photo = photoSrc ? `<img class="review-photo" src="${photoSrc}" onclick="window.open('${photoSrc}','_blank')">` : '';
     return `
       <div class="review-card">
         ${photo}
@@ -470,7 +502,6 @@ function renderReviewsSection(){
       </div>
     `;
   }).join('');
-
   return `
     <section class="reviews-section">
       <h2 class="section-title">⭐ Отзывы покупателей</h2>
@@ -482,7 +513,6 @@ function renderReviewsSection(){
     </section>
   `;
 }
-
 function openReviewModal(){
   const old = document.getElementById('reviewModal');
   if(old) old.remove();
@@ -514,22 +544,20 @@ function openReviewModal(){
   `;
   document.body.appendChild(modal);
 
-  let photoUrl = null;
+  let photoData = null;
   let uploading = false;
   document.getElementById('revPhoto').addEventListener('change', async (e) => {
     const file = e.target.files[0];
     if(!file) return;
     const prev = document.getElementById('revPhotoPreview');
-    if(file.size > 10 * 1024 * 1024){
-      prev.textContent = '❌ Фото больше 10 МБ'; prev.style.color = '#e3000b'; return;
-    }
     uploading = true;
-    prev.textContent = '⏳ Загружаю фото...'; prev.style.color = '#6b7280';
+    prev.textContent = '⏳ Обрабатываю фото...'; prev.style.color = '#6b7280';
     try{
-      photoUrl = await uploadReviewPhoto(file);
-      prev.textContent = '✅ Фото готово'; prev.style.color = '#1a7f37';
+      photoData = await compressImage(file, 600, 0.72);
+      prev.innerHTML = `<img src="${photoData}" style="max-width:120px;border-radius:8px;margin-top:6px;"><div style="color:#1a7f37;margin-top:4px;">✅ Фото готово</div>`;
     }catch(err){
-      prev.textContent = '❌ Ошибка: ' + err.message; prev.style.color = '#e3000b';
+      prev.textContent = '❌ Ошибка фото: ' + err.message; prev.style.color = '#e3000b';
+      photoData = null;
     }
     uploading = false;
   });
@@ -539,11 +567,11 @@ function openReviewModal(){
     const rating = parseInt(document.getElementById('revRating').value) || 5;
     const text = document.getElementById('revText').value.trim();
     if(!name || !text){ alert('Заполните имя и текст отзыва'); return; }
-    if(uploading){ alert('Подождите, фото ещё загружается'); return; }
+    if(uploading){ alert('Подождите, фото ещё обрабатывается'); return; }
     const btn = document.getElementById('revSubmit');
     btn.disabled = true; btn.textContent = 'Отправляю...';
     try{
-      const review = { name, rating, text, photoUrl: photoUrl || null, time: new Date().toLocaleString('ru-RU') };
+      const review = { name, rating, text, photoData: photoData || null, time: new Date().toLocaleString('ru-RU') };
       await addReviewToFirebase(review);
       customReviews = await loadReviews();
       modal.remove();
@@ -585,54 +613,6 @@ function openCategory(catId){
   setUrlParams({cat: catId});
   render();
   window.scrollTo({top:0, behavior:'smooth'});
-}
-
-/* ============================================================
-   ПРЕВЬЮ 3D
-   ============================================================ */
-const thumbCache = {};
-async function renderModelThumb(modelUrl){
-  if(!modelUrl) return null;
-  if(thumbCache[modelUrl]) return thumbCache[modelUrl];
-  if(!window.THREE || !THREE.GLTFLoader) return null;
-  return new Promise((resolve) => {
-    const loader = new THREE.GLTFLoader();
-    loader.load(modelUrl, (gltf) => {
-      try{
-        const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0xf4f5f7);
-        const w = 400, h = 240;
-        const cam = new THREE.PerspectiveCamera(45, w/h, 0.1, 1000);
-        scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-        const dir = new THREE.DirectionalLight(0xffffff, 1);
-        dir.position.set(5, 10, 7); scene.add(dir);
-        const fill = new THREE.DirectionalLight(0xffcf00, 0.3);
-        fill.position.set(-5, 3, -5); scene.add(fill);
-        const model = gltf.scene;
-        model.traverse(o => { if(o.isMesh) o.castShadow = true; });
-        const box = new THREE.Box3().setFromObject(model);
-        const size = box.getSize(new THREE.Vector3());
-        const center = box.getCenter(new THREE.Vector3());
-        model.position.sub(center);
-        const maxDim = Math.max(size.x, size.y, size.z);
-        model.scale.setScalar(2.2 / maxDim);
-        scene.add(model);
-        const nb = new THREE.Box3().setFromObject(model);
-        const ns = nb.getSize(new THREE.Vector3());
-        const dist = Math.max(ns.x, ns.y, ns.z) * 2.0;
-        cam.position.set(dist * 0.9, dist * 0.6, dist * 0.9);
-        cam.lookAt(0, 0, 0);
-        const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: true });
-        renderer.setSize(w, h);
-        renderer.setPixelRatio(1);
-        renderer.render(scene, cam);
-        const dataUrl = renderer.domElement.toDataURL('image/png');
-        renderer.dispose();
-        thumbCache[modelUrl] = dataUrl;
-        resolve(dataUrl);
-      }catch(e){ resolve(null); }
-    }, undefined, () => resolve(null));
-  });
 }
 
 /* ============================================================
@@ -679,16 +659,15 @@ function renderCategoryPage(){
     ? '<div class="empty">😕 В этом разделе пока нет моделей.</div>'
     : sets.map(s => {
         const info = getPriceInfo(s.parts, s.category, s.price);
-        const imgStyle = s.image
-          ? `background-image:url('${s.image}');background-size:cover;background-position:center`
-          : `background:${s.color}`;
-        const showEmoji = !s.image && !s.modelUrl;
+        const coverHtml = s.image
+          ? `<img src="${s.image}" alt="${escapeHtml(s.name)}">`
+          : `<div class="no-photo">📷<br>Фото модели</div>`;
         return `
           <div class="card">
-            <div class="card-img" style="${imgStyle}" data-thumb-id="${s.id}" onclick="openModal('${s.id}')">
+            <div class="card-img" onclick="openModal('${s.id}')">
+              ${coverHtml}
               <span class="badge">${s.age}</span>
               ${s.ny ? '<span class="ny-flag">🎄 Новинка</span>' : ''}
-              ${showEmoji ? `<span class="card-emoji">${s.emoji}</span>` : ''}
               <span class="price-tag">${priceHtml(info)}</span>
               ${info.discount > 0 ? `<span class="discount-badge">🔥 -${info.discount}%</span>` : ''}
             </div>
@@ -696,6 +675,7 @@ function renderCategoryPage(){
               <h3>${s.name}</h3>
               <div class="card-meta">${s.parts} деталей · ${CATEGORY_NAMES[s.category] || s.category}</div>
               <div class="card-tags">${(s.tags||[]).map(t => `<span class="tag">${t}</span>`).join('')}</div>
+              ${s.modelUrl ? `<button class="card-btn view3d" onclick="open3DViewer('${s.id}')">🎮 Смотреть 3D-модель</button>` : ''}
               <button class="card-btn req" onclick="openBuyModal(getSetById('${s.id}'))">📩 Купить инструкцию</button>
             </div>
           </div>
@@ -708,18 +688,6 @@ function renderCategoryPage(){
     <p class="section-sub">Модели в этом разделе: ${sets.length}</p>
     <div class="grid">${cardsHtml}</div>
   `;
-
-  sets.forEach(async s => {
-    if(!s.modelUrl) return;
-    const dataUrl = await renderModelThumb(s.modelUrl);
-    if(!dataUrl) return;
-    const imgEl = document.querySelector(`.card-img[data-thumb-id="${s.id}"]`);
-    if(!imgEl) return;
-    imgEl.style.backgroundImage = `url('${dataUrl}')`;
-    imgEl.style.backgroundSize = 'cover';
-    imgEl.style.backgroundPosition = 'center';
-    imgEl.style.backgroundRepeat = 'no-repeat';
-  });
 }
 
 /* ============================================================
@@ -740,13 +708,19 @@ document.getElementById('searchInput').addEventListener('keydown', e => {
 });
 
 /* ============================================================
-   МОДАЛКА ИНСТРУКЦИИ
+   МОДАЛКА
    ============================================================ */
 function openModal(id){
   const s = getSetById(id);
   if(!s) return;
   document.getElementById('modalTitle').textContent = s.name;
   document.getElementById('modalSub').textContent = `${s.parts} деталей · Возраст ${s.age} · ${CATEGORY_NAMES[s.category] || s.category}`;
+  const coverEl = document.getElementById('modalCover');
+  if(s.image){
+    coverEl.innerHTML = `<img src="${s.image}" style="width:100%;max-height:300px;object-fit:contain;background:#f8f9fb;border-radius:12px;display:block;">`;
+  } else {
+    coverEl.innerHTML = `<div style="padding:40px 16px;background:#f8f9fb;border-radius:12px;text-align:center;color:#9aa3b8;">📷 Фото модели появится позже</div>`;
+  }
   const info = getPriceInfo(s.parts, s.category, s.price);
   document.getElementById('modalPrice').innerHTML = '💰 Цена инструкции: ' + priceHtml(info);
   const btn3d = document.getElementById('modal3dBtn');
@@ -785,7 +759,7 @@ function openBuyModal(set){
         <button onclick="document.getElementById('buyModal').remove()" style="background:#f4f5f7;border:none;width:36px;height:36px;border-radius:50%;font-size:1.1rem;cursor:pointer;">✕</button>
       </div>
       <p style="color:#6b7280;font-size:.9rem;margin-bottom:14px;">
-        Набор: <b>${set.emoji} ${set.name}</b><br>
+        Набор: <b>${set.name}</b><br>
         Цена: <b style="color:#1a7f37;">${priceHtml(info)}</b>
       </p>
       <div style="display:flex;flex-direction:column;gap:10px;">
@@ -797,14 +771,13 @@ function openBuyModal(set){
     </div>
   `;
   document.body.appendChild(modal);
-
   document.getElementById('buySubmit').onclick = async () => {
     const contact = document.getElementById('buyContact').value.trim();
     const comment = document.getElementById('buyComment').value.trim();
     if(!contact){ alert('Укажите имя или ник в Telegram'); return; }
     const data = {
       setId: set.id,
-      setName: `${set.emoji} ${set.name}`,
+      setName: set.name,
       price: info.final,
       contact, comment,
       time: new Date().toLocaleString('ru-RU')
@@ -815,10 +788,6 @@ function openBuyModal(set){
       if(firebaseReady){
         await db.collection('requests').add({...data, createdAt: firebase.firestore.FieldValue.serverTimestamp()});
         await incrementPurchases();
-      } else {
-        const l = JSON.parse(localStorage.getItem('lego_requests') || '[]');
-        l.push({...data, id: 'local_' + Date.now()});
-        localStorage.setItem('lego_requests', JSON.stringify(l));
       }
       modal.remove();
       alert('✅ Заявка отправлена! Я свяжусь с вами.');
@@ -833,10 +802,9 @@ function openBuyModal(set){
    3D-ВЬЮЕР
    ============================================================ */
 let threeScene, threeCamera, threeRenderer, threeModel;
-
 function open3DViewer(setId){
   const set = getSetById(setId);
-  if(!set || !set.modelUrl){ alert('3D-модель ещё не загружена.'); return; }
+  if(!set || !set.modelUrl){ alert('3D-модель не загружена.'); return; }
   if(!window.THREE || !THREE.GLTFLoader){ alert('3D загружается, попробуйте через секунду'); return; }
   const old = document.getElementById('viewer3d');
   if(old) old.remove();
@@ -846,7 +814,7 @@ function open3DViewer(setId){
   modal.innerHTML = `
     <div style="position:absolute;top:20px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;color:#fff;z-index:10;">
       <div>
-        <h2 style="font-weight:900;font-size:1.2rem;margin:0;">${set.emoji} ${set.name}</h2>
+        <h2 style="font-weight:900;font-size:1.2rem;margin:0;">${set.name}</h2>
         <p style="color:#9aa3b8;font-size:.85rem;margin:4px 0 0;">3D-модель · вращайте мышью или пальцем</p>
       </div>
       <button onclick="close3DViewer()" style="background:#fff;color:#1a1a2e;border:none;width:42px;height:42px;border-radius:50%;font-size:1.2rem;cursor:pointer;font-weight:800;">✕</button>
@@ -936,16 +904,12 @@ function initMusic(){
   audio.src = SETTINGS.musicUrl || DEFAULT_MUSIC_URL;
   audio.volume = 0.35;
   btn.style.display = 'block';
-
   const wasOn = localStorage.getItem('musicOn') === '1';
   if(wasOn) tryPlay();
-
-  const onFirstClick = () => {
+  document.addEventListener('click', () => {
     if(localStorage.getItem('musicOn') === '1' && !musicStarted) tryPlay();
-  };
-  document.addEventListener('click', onFirstClick);
-
-  audio.addEventListener('error', () => { console.warn('Музыка не найдена:', audio.src); });
+  });
+  audio.addEventListener('error', () => {});
 }
 function tryPlay(){
   const audio = document.getElementById('bgMusic');
@@ -975,7 +939,6 @@ function toggleMusic(){
    ФЕЙЕРВЕРКИ
    ============================================================ */
 let fwCanvas, fwCtx, fwParticles = [], fwRunning = false, fwEndTime = 0;
-
 function initFireworks(){
   fwCanvas = document.getElementById('fireworksCanvas');
   fwCtx = fwCanvas.getContext('2d');
@@ -990,10 +953,7 @@ function startFireworks(seconds){
   fwEndTime = Date.now() + seconds * 1000;
   spawnFirework();
   const interval = setInterval(() => {
-    if(Date.now() > fwEndTime){
-      clearInterval(interval);
-      return;
-    }
+    if(Date.now() > fwEndTime){ clearInterval(interval); return; }
     spawnFirework();
   }, 500);
   animateFireworks();
@@ -1007,14 +967,7 @@ function spawnFirework(){
   for(let i=0;i<count;i++){
     const angle = (Math.PI * 2 * i) / count;
     const speed = 2 + Math.random() * 4;
-    fwParticles.push({
-      x, y,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      life: 60 + Math.random() * 30,
-      color,
-      size: 2 + Math.random() * 2
-    });
+    fwParticles.push({x, y, vx: Math.cos(angle)*speed, vy: Math.sin(angle)*speed, life: 60+Math.random()*30, color, size: 2+Math.random()*2});
   }
 }
 function animateFireworks(){
@@ -1022,10 +975,7 @@ function animateFireworks(){
   fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
   for(let i=fwParticles.length-1;i>=0;i--){
     const p = fwParticles[i];
-    p.x += p.vx; p.y += p.vy;
-    p.vy += 0.08;
-    p.vx *= 0.98; p.vy *= 0.98;
-    p.life--;
+    p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.vx *= 0.98; p.vy *= 0.98; p.life--;
     if(p.life <= 0){ fwParticles.splice(i,1); continue; }
     fwCtx.globalAlpha = Math.max(0, p.life / 60);
     fwCtx.fillStyle = p.color;
@@ -1041,10 +991,7 @@ let nyFireworksLaunched = false;
 function checkNewYear(){
   const now = new Date();
   if(now.getMonth() === 0 && now.getDate() === 1 && now.getHours() === 0){
-    if(!nyFireworksLaunched){
-      nyFireworksLaunched = true;
-      startFireworks(120);
-    }
+    if(!nyFireworksLaunched){ nyFireworksLaunched = true; startFireworks(120); }
   }
 }
 
@@ -1110,9 +1057,80 @@ function showAdminTab(tab){
   else renderRequestsTab(content);
 }
 
+/* Загрузка/удаление фото для любой модели (базовой или своей) */
+window.uploadPhotoForSet = async function(id, input){
+  const file = input.files[0];
+  if(!file) return;
+  try{
+    const dataUrl = await compressImage(file, 700, 0.78);
+    if(isCustomSet(id)){
+      await updateCustomImageInFirestore(id, dataUrl);
+      const cs = customSets.find(x => String(x.id) === String(id));
+      if(cs) cs.image = dataUrl;
+    } else {
+      await saveBaseImageToFirestore(id, dataUrl);
+      const bs = BASE_SETS.find(x => String(x.id) === String(id));
+      if(bs) bs.image = dataUrl;
+    }
+    render();
+    refreshAllPhotosList();
+    alert('✅ Фото сохранено!');
+  }catch(e){
+    alert('Ошибка загрузки фото: ' + e.message);
+  }
+};
+window.removePhotoForSet = async function(id){
+  if(!confirm('Убрать фото у этой модели?')) return;
+  try{
+    if(isCustomSet(id)){
+      await updateCustomImageInFirestore(id, null);
+      const cs = customSets.find(x => String(x.id) === String(id));
+      if(cs) cs.image = null;
+    } else {
+      await saveBaseImageToFirestore(id, null);
+      const bs = BASE_SETS.find(x => String(x.id) === String(id));
+      if(bs) bs.image = null;
+    }
+    render();
+    refreshAllPhotosList();
+  }catch(e){ alert('Ошибка: ' + e.message); }
+};
+
+function refreshAllPhotosList(){
+  const box = document.getElementById('allPhotosList');
+  if(!box) return;
+  const all = getAllSets();
+  box.innerHTML = all.map(s => {
+    const thumb = s.image
+      ? `<img src="${s.image}">`
+      : `<div style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px dashed #cbd5e1;border-radius:6px;font-size:.7rem;color:#9aa3b8;text-align:center;">нет фото</div>`;
+    const isCustom = isCustomSet(s.id);
+    return `
+      <div class="photo-row">
+        ${thumb}
+        <div class="photo-info">
+          <div class="photo-name">${escapeHtml(s.name)} ${isCustom ? '<span style="color:#1a7f37;font-size:.75rem;">(своя)</span>' : '<span style="color:#6b7280;font-size:.75rem;">(базовая)</span>'}</div>
+          <div class="photo-cat">${CATEGORY_NAMES[s.category] || s.category} · ID ${s.id}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <label style="background:#0055BF;color:#fff;padding:5px 10px;border-radius:6px;font-size:.75rem;font-weight:700;cursor:pointer;text-align:center;white-space:nowrap;">
+            📷 ${s.image ? 'Заменить' : 'Загрузить'}
+            <input type="file" accept="image/*" style="display:none;" onchange="uploadPhotoForSet('${s.id}', this)">
+          </label>
+          ${s.image ? `<button onclick="removePhotoForSet('${s.id}')" style="background:#e3000b;color:#fff;border:none;padding:5px 10px;border-radius:6px;font-size:.75rem;font-weight:700;cursor:pointer;">Убрать</button>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
 function renderInstrTab(content){
   content.innerHTML = `
-    <h3 style="margin-bottom:10px;font-size:1rem;">Добавить инструкцию</h3>
+    <h3 style="margin-bottom:10px;font-size:1rem;">🖼 Фото всех моделей (включая базовые)</h3>
+    <p style="font-size:.85rem;color:#6b7280;margin-bottom:10px;">Загрузите PNG/JPG для каждой модели — вместо эмодзи на карточках будет фото.</p>
+    <div id="allPhotosList" style="max-height:320px;overflow-y:auto;padding-right:4px;margin-bottom:24px;"></div>
+
+    <h3 style="margin-bottom:10px;font-size:1rem;">➕ Добавить новую инструкцию</h3>
     <div style="display:flex;flex-direction:column;gap:10px;">
       <input id="admName" placeholder="Название модели" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
       <select id="admCategory" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
@@ -1120,20 +1138,25 @@ function renderInstrTab(content){
       </select>
       <input id="admParts" placeholder="Количество деталей" type="number" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
       <input id="admAge" placeholder="Возраст, например 9+" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
-      <input id="admEmoji" placeholder="Эмодзи, например 🚗" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
+      <input id="admEmoji" placeholder="Эмодзи (не показывается, если есть фото)" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
+
+      <div style="padding:12px;background:#fff8d6;border-radius:8px;">
+        <label style="font-weight:700;font-size:.9rem;display:block;margin-bottom:8px;">📷 Фото-обложка модели (PNG / JPG)</label>
+        <input id="admImageFile" type="file" accept="image/*" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:8px;font-size:.9rem;">
+        <div id="admImagePreview" style="margin-top:8px;font-size:.85rem;color:#1a7f37;font-weight:700;"></div>
+      </div>
+
       <textarea id="admSteps" placeholder="Шаги инструкции — по одному на строку" rows="5" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;font-family:inherit;"></textarea>
       <textarea id="admNote" placeholder="Совет / примечание" rows="2" style="padding:11px;border:1px solid #ddd;border-radius:8px;font-size:.95rem;font-family:inherit;"></textarea>
       <div id="admPricePreview" style="padding:12px 16px;background:#e6f4ea;border-radius:8px;font-weight:800;color:#1a7f37;font-size:1rem;">💰 Цена: — ₽</div>
-      <div style="padding:12px;background:#f0f9ff;border-radius:8px;">
-        <label style="font-weight:700;font-size:.9rem;display:block;margin-bottom:8px;">🎮 3D-модель (.glb или .gltf)</label>
-        <input id="admModelFile" type="file" accept=".glb,.gltf" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:8px;font-size:.9rem;">
-        <div id="admModelPreview" style="margin-top:8px;font-size:.85rem;color:#1a7f37;font-weight:700;"></div>
-      </div>
       <button id="admSave" style="background:#1a7f37;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800;cursor:pointer;">💾 Сохранить инструкцию</button>
     </div>
-    <h3 style="margin:24px 0 10px;font-size:1rem;">Твои добавленные</h3>
+    <h3 style="margin:24px 0 10px;font-size:1rem;">Твои добавленные (удаление)</h3>
     <div id="admList"></div>
   `;
+
+  refreshAllPhotosList();
+
   const partsInput = document.getElementById('admParts');
   const catSelect = document.getElementById('admCategory');
   const preview = document.getElementById('admPricePreview');
@@ -1147,17 +1170,19 @@ function renderInstrTab(content){
   partsInput.addEventListener('input', updatePricePreview);
   catSelect.addEventListener('change', updatePricePreview);
 
-  let uploadedModelUrl = null;
-  document.getElementById('admModelFile').addEventListener('change', async (e) => {
+  let uploadedImageData = null;
+  document.getElementById('admImageFile').addEventListener('change', async (e) => {
     const file = e.target.files[0];
     if(!file) return;
-    const prev = document.getElementById('admModelPreview');
-    if(file.size > 20 * 1024 * 1024){ prev.textContent = '❌ Файл больше 20 МБ'; prev.style.color = '#e3000b'; return; }
-    prev.textContent = '⏳ Загружаю модель...'; prev.style.color = '#6b7280';
+    const prev = document.getElementById('admImagePreview');
+    prev.textContent = '⏳ Обрабатываю фото...'; prev.style.color = '#6b7280';
     try{
-      uploadedModelUrl = await uploadModelFile(file);
-      prev.textContent = '✅ Модель готова: ' + file.name; prev.style.color = '#1a7f37';
-    }catch(err){ prev.textContent = '❌ Ошибка: ' + err.message; prev.style.color = '#e3000b'; }
+      uploadedImageData = await compressImage(file, 650, 0.78);
+      prev.innerHTML = `<img src="${uploadedImageData}" style="max-width:180px;border-radius:8px;margin-top:6px;display:block;"><div style="color:#1a7f37;margin-top:4px;">✅ Фото готово</div>`;
+    }catch(err){
+      prev.textContent = '❌ Ошибка фото: ' + err.message; prev.style.color = '#e3000b';
+      uploadedImageData = null;
+    }
   });
 
   function refreshList(){
@@ -1165,7 +1190,7 @@ function renderInstrTab(content){
     if(customSets.length === 0){ list.innerHTML = '<p style="color:#6b7280;font-size:.9rem;">Пока ничего не добавлено.</p>'; return; }
     list.innerHTML = customSets.map(s => `
       <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#f4f5f7;border-radius:8px;margin-bottom:8px;gap:10px;">
-        <span style="flex:1;">${s.emoji} ${s.name} — <b>${formatPrice(s.price || calculatePrice(s.parts, s.category))}</b></span>
+        <span style="flex:1;">${s.name} — <b>${formatPrice(s.price || calculatePrice(s.parts, s.category))}</b></span>
         <button onclick="removeCustomSet('${s.id}')" style="background:#e3000b;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.8rem;font-weight:700;">🗑 Удалить</button>
       </div>
     `).join('');
@@ -1188,7 +1213,7 @@ function renderInstrTab(content){
       color: "linear-gradient(135deg,#1a7f37,#22c55e)",
       tags: [CATEGORY_NAMES[category], 'Моё'],
       ny: false, steps, note, price,
-      modelUrl: uploadedModelUrl || null
+      image: uploadedImageData || null
     };
     try{
       await addToFirebase(newSet);
@@ -1216,17 +1241,19 @@ async function renderReviewsTab(content){
   content.innerHTML = `<h3 style="margin-bottom:10px;font-size:1rem;">⭐ Отзывы (${reviews.length})</h3><div id="revAdminList">${reviews.length === 0 ? '<p style="color:#6b7280;font-size:.9rem;">Отзывов пока нет.</p>' : ''}</div>`;
   const list = document.getElementById('revAdminList');
   if(reviews.length === 0) return;
-  list.innerHTML = reviews.map(r => `
-    <div style="padding:12px 14px;background:#f4f5f7;border-radius:8px;margin-bottom:8px;">
-      <div style="font-weight:800;">${escapeHtml(r.name || 'Гость')} · ${'★'.repeat(r.rating||5)}</div>
-      <div style="font-size:.9rem;margin:4px 0;">${escapeHtml(r.text || '')}</div>
-      ${r.photoUrl ? `<img src="${r.photoUrl}" style="max-width:120px;border-radius:6px;margin-top:6px;">` : ''}
-      <div style="font-size:.75rem;color:#9aa3b8;margin-top:4px;">${r.time || ''}</div>
-      <button onclick="deleteReview('${r.id}')" style="background:#e3000b;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.8rem;font-weight:700;margin-top:8px;">🗑 Удалить</button>
-    </div>
-  `).join('');
+  list.innerHTML = reviews.map(r => {
+    const photoSrc = r.photoData || r.photoUrl;
+    return `
+      <div style="padding:12px 14px;background:#f4f5f7;border-radius:8px;margin-bottom:8px;">
+        <div style="font-weight:800;">${escapeHtml(r.name || 'Гость')} · ${'★'.repeat(r.rating||5)}</div>
+        <div style="font-size:.9rem;margin:4px 0;">${escapeHtml(r.text || '')}</div>
+        ${photoSrc ? `<img src="${photoSrc}" style="max-width:120px;border-radius:6px;margin-top:6px;">` : ''}
+        <div style="font-size:.75rem;color:#9aa3b8;margin-top:4px;">${r.time || ''}</div>
+        <button onclick="deleteReview('${r.id}')" style="background:#e3000b;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.8rem;font-weight:700;margin-top:8px;">🗑 Удалить</button>
+      </div>
+    `;
+  }).join('');
 }
-
 async function deleteReview(id){
   if(!confirm('Удалить отзыв?')) return;
   try{
@@ -1305,7 +1332,6 @@ function renderCategoriesTab(content){
     `).join('') || '<p style="color:#6b7280;font-size:.9rem;">Категорий нет.</p>';
   }
   refreshCatList();
-
   document.getElementById('catAdd').onclick = async () => {
     const name = document.getElementById('catName').value.trim();
     const emoji = document.getElementById('catEmoji').value.trim() || '📦';
@@ -1343,10 +1369,9 @@ async function renderRequestsTab(content){
       const snap = await db.collection('requests').orderBy('createdAt','desc').limit(100).get();
       list = snap.docs.map(d => ({id:d.id, ...d.data()}));
     }catch(e){}
-  } else {
-    list = JSON.parse(localStorage.getItem('lego_requests') || '[]');
   }
   const el = document.getElementById('reqList');
+  if(!el) return;
   if(!list.length){ el.innerHTML = '<p style="color:#6b7280;font-size:.9rem;">Заявок пока нет.</p>'; return; }
   el.innerHTML = list.map(r => `
     <div style="padding:12px 14px;background:#f4f5f7;border-radius:8px;margin-bottom:8px;">
@@ -1365,10 +1390,6 @@ async function deleteRequest(id){
   if(!confirm('Удалить заявку?')) return;
   try{
     if(firebaseReady) await db.collection('requests').doc(id).delete();
-    else {
-      let l = JSON.parse(localStorage.getItem('lego_requests') || '[]').filter(x => x.id !== id);
-      localStorage.setItem('lego_requests', JSON.stringify(l));
-    }
     document.getElementById('adminPanel').remove();
     openAdminPanel();
     showAdminTab('requests');
@@ -1389,6 +1410,7 @@ async function deleteRequest(id){
 
   if(checkShutdown()) return;
 
+  await loadBaseImages();
   await loadCategories();
   await loadSettings();
   customSets = await loadFromFirebase();
