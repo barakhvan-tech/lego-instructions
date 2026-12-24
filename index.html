@@ -404,7 +404,7 @@ async function saveBaseImageToFirestore(id, image){
   if(!firebaseReady) throw new Error('Firebase не настроен');
   await db.collection('base_images').doc(String(id)).set({image: image || null});
 }
-function getAllSets(){ return [...BASE_SETS, ...customSets]; }
+function getAllSets(){ return [...customSets]; }
 function getSetById(id){ return getAllSets().find(x => String(x.id) === String(id)); }
 function isCustomSet(id){ return customSets.some(x => String(x.id) === String(id)); }
 
@@ -1426,6 +1426,7 @@ async function deleteRequest(id){
   injectAdminUI();
   initMusic();
 })();
+BASE_SETS.length = 0;
 </script>
 
 </body>
